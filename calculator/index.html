@@ -44,6 +44,10 @@
         --border: #e2e8f0;
         --border2: #cbd5e1;
         --surface: #f8fafc;
+        --navy: #0d2236;
+        --navy2: #14324c;
+        --forest: #123a26;
+        --accent: #facc15;
         --radius: 10px;
         --radius2: 16px;
         --radius3: 22px;
@@ -53,14 +57,21 @@
 
       body {
         font-family: "Inter", sans-serif;
-        background: var(--surface);
+        background: radial-gradient(
+            ellipse 60% 40% at 85% 0%,
+            rgba(250, 204, 21, 0.12),
+            transparent 70%
+          ),
+          radial-gradient(ellipse 70% 50% at 0% 100%, rgba(34, 197, 94, 0.12), transparent 70%),
+          linear-gradient(180deg, var(--navy) 0%, var(--navy2) 45%, var(--forest) 100%);
+        background-attachment: fixed;
         color: var(--ink);
         -webkit-font-smoothing: antialiased;
         min-height: 100vh;
         overflow-x: hidden;
       }
 
-      /* ── SKY HERO ── */
+      /* ── HERO ── */
       .hero {
         position: relative;
         min-height: 360px;
@@ -73,163 +84,15 @@
       .sky {
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-          175deg,
-          #1e3a5f 0%,
-          #2563a8 25%,
-          #3b82c4 45%,
-          #60a5d8 62%,
-          #93c5e8 75%,
-          #c8e4f5 87%,
-          #e8f4fd 100%
-        );
-      }
-
-      /* sun */
-      .sun {
-        position: absolute;
-        top: 2rem;
-        right: 10%;
-        width: 100px;
-        height: 100px;
-        z-index: 2;
-      }
-
-      .sun-body {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        background: radial-gradient(circle at 38% 35%, #fff7b0, #f9b700 45%, #e8920a);
-        box-shadow:
-          0 0 0 12px rgba(249, 183, 0, 0.15),
-          0 0 0 28px rgba(249, 183, 0, 0.08),
-          0 0 60px rgba(249, 183, 0, 0.4),
-          0 0 120px rgba(249, 183, 0, 0.15);
-        animation: sunGlow 5s ease-in-out infinite;
-      }
-
-      @keyframes sunGlow {
-        0%,
-        100% {
-          box-shadow:
-            0 0 0 12px rgba(249, 183, 0, 0.15),
-            0 0 0 28px rgba(249, 183, 0, 0.08),
-            0 0 60px rgba(249, 183, 0, 0.4),
-            0 0 120px rgba(249, 183, 0, 0.15);
-        }
-        50% {
-          box-shadow:
-            0 0 0 16px rgba(249, 183, 0, 0.2),
-            0 0 0 36px rgba(249, 183, 0, 0.1),
-            0 0 80px rgba(249, 183, 0, 0.55),
-            0 0 160px rgba(249, 183, 0, 0.2);
-        }
-      }
-
-      /* clouds */
-      .cloud {
-        position: absolute;
-        background: #fff;
-        border-radius: 100px;
-        opacity: 0.55;
-        animation: drift linear infinite;
-      }
-      .cloud::before,
-      .cloud::after {
-        content: "";
-        position: absolute;
-        background: #fff;
-        border-radius: 50%;
-      }
-
-      .c1 {
-        width: 120px;
-        height: 30px;
-        top: 22%;
-        left: -140px;
-        animation-duration: 28s;
-        animation-delay: 0s;
-      }
-      .c1::before {
-        width: 50px;
-        height: 50px;
-        top: -22px;
-        left: 20px;
-      }
-      .c1::after {
-        width: 38px;
-        height: 38px;
-        top: -16px;
-        left: 55px;
-      }
-
-      .c2 {
-        width: 80px;
-        height: 20px;
-        top: 38%;
-        left: -100px;
-        animation-duration: 22s;
-        animation-delay: 8s;
-        opacity: 0.35;
-      }
-      .c2::before {
-        width: 32px;
-        height: 32px;
-        top: -14px;
-        left: 14px;
-      }
-      .c2::after {
-        width: 26px;
-        height: 26px;
-        top: -10px;
-        left: 38px;
-      }
-
-      .c3 {
-        width: 160px;
-        height: 36px;
-        top: 14%;
-        left: -180px;
-        animation-duration: 34s;
-        animation-delay: 14s;
-        opacity: 0.4;
-      }
-      .c3::before {
-        width: 64px;
-        height: 64px;
-        top: -28px;
-        left: 28px;
-      }
-      .c3::after {
-        width: 50px;
-        height: 50px;
-        top: -20px;
-        left: 76px;
-      }
-
-      @keyframes drift {
-        from {
-          left: -200px;
-        }
-        to {
-          left: 110%;
-        }
-      }
-
-      /* roofline silhouette */
-      .roofline {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 130px;
-        z-index: 3;
-      }
-
-      .roofline svg {
-        width: 100%;
-        height: 100%;
-        display: block;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(8, 24, 42, 0.88) 0%,
+            rgba(8, 24, 42, 0.55) 45%,
+            rgba(8, 24, 42, 0.05) 75%
+          ),
+          linear-gradient(0deg, rgba(8, 24, 42, 0.7) 0%, transparent 40%),
+          url("hero-house.jpg") right center / cover no-repeat;
       }
 
       /* hero content */
@@ -287,7 +150,7 @@
 
       .hero h1 em {
         font-style: normal;
-        color: var(--sun2);
+        color: var(--accent);
       }
 
       .hero-sub {
@@ -503,6 +366,218 @@
         cursor: pointer;
       }
 
+      .tariff-select {
+        width: 100%;
+        padding: 7px 10px;
+        font: inherit;
+        font-size: 13px;
+        color: var(--ink2);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        cursor: pointer;
+      }
+      .tariff-note {
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--ink2);
+        opacity: 0.8;
+      }
+
+      .group-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 1.4rem 0 0.2rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title + .group-title {
+        margin-top: 0;
+      }
+      .group-title + .slider-item {
+        padding-top: 0.9rem;
+      }
+      .tariff-select {
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, var(--ink3) 50%),
+          linear-gradient(135deg, var(--ink3) 50%, transparent 50%);
+        background-position:
+          calc(100% - 16px) 50%,
+          calc(100% - 11px) 50%;
+        background-size: 5px 5px;
+        background-repeat: no-repeat;
+        padding-right: 32px !important;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .tariff-select:hover {
+        border-color: var(--border2);
+      }
+      .tariff-select:focus-visible,
+      .size-chips input:focus-visible + span {
+        outline: none;
+        border-color: var(--green2);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+      }
+      .size-chips {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+      }
+      .phase-chips {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 240px;
+      }
+      .size-chips input:disabled + span {
+        color: var(--ink4);
+        background: var(--surface);
+        border-style: dashed;
+        cursor: not-allowed;
+      }
+      .size-chips label:has(input:disabled) {
+        cursor: not-allowed;
+      }
+      .size-chips label:has(input:disabled):hover span {
+        border-color: var(--border);
+      }
+      .contact-note {
+        margin-top: 8px;
+        padding: 8px 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #854d0e;
+        background: #fefce8;
+        border: 1px solid #fde68a;
+        border-radius: var(--radius);
+      }
+      .line-btn {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 8px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        background: #06c755;
+        border-radius: 100px;
+        text-decoration: none;
+        transition: background 0.15s;
+      }
+      .line-btn:hover {
+        background: #05a547;
+      }
+      .line-btn:focus-visible {
+        outline: 2px solid #06c755;
+        outline-offset: 2px;
+      }
+      .size-chips label {
+        cursor: pointer;
+      }
+      .size-chips input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .size-chips span {
+        display: block;
+        text-align: center;
+        padding: 8px 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink2);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .size-chips label:hover span {
+        border-color: var(--green2);
+      }
+      .size-chips input:checked + span {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--white);
+        box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+      }
+      .val-box.val-info {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--ink2);
+      }
+
+      @media (max-width: 560px) {
+        .slider-item.row-stack {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .slider-item.row-stack .val-box {
+          justify-self: start;
+        }
+      }
+
+      /* mobile: savings card, then inputs, then the other results */
+      .wrap {
+        display: flex;
+        flex-direction: column;
+      }
+      .results-col {
+        display: contents;
+      }
+      .save-card {
+        order: 1;
+      }
+      .inputs-card {
+        order: 2;
+      }
+      .metrics-3,
+      .net-card,
+      .chart-card,
+      .assumptions {
+        order: 3;
+      }
+
+      /* desktop: inputs left, results right */
+      @media (min-width: 1000px) {
+        .wrap {
+          max-width: 1120px;
+          display: grid;
+          flex-direction: initial;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          column-gap: 1.25rem;
+          align-items: start;
+        }
+        .inputs-card {
+          grid-column: 1;
+          grid-row: 1;
+          margin-bottom: 0;
+        }
+        .results-col {
+          grid-column: 2;
+          grid-row: 1;
+          position: sticky;
+          top: 1rem;
+        }
+        .results-col {
+          display: block;
+        }
+        .chart-card,
+        .assumptions {
+          grid-column: 1 / -1;
+          margin-top: 1rem;
+        }
+        .hero-content {
+          max-width: 1120px;
+          width: 100%;
+          margin: 0 auto;
+        }
+      }
+
       .val-box {
         background: var(--green-pale);
         border: 1px solid #bbf7d0;
@@ -715,7 +790,7 @@
         text-align: center;
         padding: 2rem 1rem 3rem;
         font-size: 11px;
-        color: var(--ink4);
+        color: rgba(255, 255, 255, 0.55);
         letter-spacing: 0.03em;
       }
 
@@ -736,12 +811,6 @@
           min-height: 300px;
           padding-bottom: 3rem;
         }
-        .sun {
-          width: 70px;
-          height: 70px;
-          top: 1.5rem;
-          right: 6%;
-        }
       }
     </style>
   </head>
@@ -749,481 +818,6 @@
     <!-- HERO -->
     <div class="hero">
       <div class="sky"></div>
-
-      <!-- clouds -->
-      <div class="cloud c1"></div>
-      <div class="cloud c2"></div>
-      <div class="cloud c3"></div>
-
-      <!-- sun -->
-      <div class="sun"><div class="sun-body"></div></div>
-
-      <!-- roofline (house silhouette) -->
-      <div class="roofline">
-        <svg
-          viewBox="0 0 1200 130"
-          preserveAspectRatio="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <!-- sky gradient fill to blend -->
-          <defs>
-            <linearGradient
-              id="skyBlend"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1"
-            >
-              <stop
-                offset="0%"
-                stop-color="#C8E4F5"
-                stop-opacity="0"
-              />
-              <stop
-                offset="100%"
-                stop-color="#E8F4FD"
-                stop-opacity="0"
-              />
-            </linearGradient>
-          </defs>
-
-          <!-- ground -->
-          <rect
-            x="0"
-            y="90"
-            width="1200"
-            height="40"
-            fill="#1A2E1A"
-          />
-
-          <!-- trees left -->
-          <rect
-            x="30"
-            y="60"
-            width="8"
-            height="35"
-            fill="#1A3A1A"
-          />
-          <polygon
-            points="34,20 18,65 50,65"
-            fill="#1E4A1E"
-          />
-          <polygon
-            points="34,8 14,52 54,52"
-            fill="#256325"
-          />
-
-          <rect
-            x="70"
-            y="68"
-            width="6"
-            height="26"
-            fill="#1A3A1A"
-          />
-          <polygon
-            points="73,35 60,72 86,72"
-            fill="#256325"
-          />
-
-          <!-- House 1 (big center) -->
-          <polygon
-            points="520,0 700,0 780,90 440,90"
-            fill="#2D3748"
-          />
-          <!-- roof with solar panels -->
-          <polygon
-            points="525,5 695,5 772,87 453,87"
-            fill="#374151"
-          />
-          <!-- solar panels on roof -->
-          <rect
-            x="540"
-            y="18"
-            width="45"
-            height="28"
-            rx="2"
-            fill="#1E3A5F"
-            opacity="0.9"
-          />
-          <rect
-            x="540"
-            y="18"
-            width="45"
-            height="28"
-            rx="2"
-            fill="none"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-          <line
-            x1="562"
-            y1="18"
-            x2="562"
-            y2="46"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.4"
-          />
-          <line
-            x1="540"
-            y1="32"
-            x2="585"
-            y2="32"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.4"
-          />
-
-          <rect
-            x="592"
-            y="24"
-            width="45"
-            height="28"
-            rx="2"
-            fill="#1E3A5F"
-            opacity="0.9"
-          />
-          <rect
-            x="592"
-            y="24"
-            width="45"
-            height="28"
-            rx="2"
-            fill="none"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-          <line
-            x1="614"
-            y1="24"
-            x2="614"
-            y2="52"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.4"
-          />
-          <line
-            x1="592"
-            y1="38"
-            x2="637"
-            y2="38"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.4"
-          />
-
-          <rect
-            x="644"
-            y="30"
-            width="45"
-            height="28"
-            rx="2"
-            fill="#1E3A5F"
-            opacity="0.9"
-          />
-          <rect
-            x="644"
-            y="30"
-            width="45"
-            height="28"
-            rx="2"
-            fill="none"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-          <line
-            x1="666"
-            y1="30"
-            x2="666"
-            y2="58"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.4"
-          />
-          <line
-            x1="644"
-            y1="44"
-            x2="689"
-            y2="44"
-            stroke="#3B82C4"
-            stroke-width="0.5"
-            opacity="0.4"
-          />
-
-          <!-- solar panel glow -->
-          <rect
-            x="535"
-            y="14"
-            width="55"
-            height="36"
-            rx="3"
-            fill="none"
-            stroke="#F9B700"
-            stroke-width="0.8"
-            opacity="0.3"
-          />
-          <rect
-            x="587"
-            y="20"
-            width="55"
-            height="36"
-            rx="3"
-            fill="none"
-            stroke="#F9B700"
-            stroke-width="0.8"
-            opacity="0.3"
-          />
-          <rect
-            x="639"
-            y="26"
-            width="55"
-            height="36"
-            rx="3"
-            fill="none"
-            stroke="#F9B700"
-            stroke-width="0.8"
-            opacity="0.3"
-          />
-
-          <!-- house walls -->
-          <rect
-            x="553"
-            y="55"
-            width="110"
-            height="35"
-            fill="#374151"
-          />
-          <!-- window -->
-          <rect
-            x="568"
-            y="62"
-            width="28"
-            height="20"
-            rx="2"
-            fill="#93C5E8"
-            opacity="0.7"
-          />
-          <rect
-            x="605"
-            y="62"
-            width="28"
-            height="20"
-            rx="2"
-            fill="#93C5E8"
-            opacity="0.7"
-          />
-          <!-- door -->
-          <rect
-            x="630"
-            y="68"
-            width="18"
-            height="22"
-            rx="1"
-            fill="#1A2535"
-          />
-
-          <!-- House 2 left -->
-          <polygon
-            points="240,25 380,25 430,90 190,90"
-            fill="#2D3748"
-          />
-          <polygon
-            points="244,29 376,29 424,87 196,87"
-            fill="#3D4F5C"
-          />
-          <!-- solar panel left house -->
-          <rect
-            x="275"
-            y="42"
-            width="36"
-            height="22"
-            rx="2"
-            fill="#1E3A5F"
-            opacity="0.85"
-          />
-          <rect
-            x="275"
-            y="42"
-            width="36"
-            height="22"
-            rx="2"
-            fill="none"
-            stroke="#60A5D8"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-          <rect
-            x="318"
-            y="47"
-            width="36"
-            height="22"
-            rx="2"
-            fill="#1E3A5F"
-            opacity="0.85"
-          />
-          <rect
-            x="318"
-            y="47"
-            width="36"
-            height="22"
-            rx="2"
-            fill="none"
-            stroke="#60A5D8"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-
-          <rect
-            x="270"
-            y="58"
-            width="100"
-            height="32"
-            fill="#374151"
-          />
-          <rect
-            x="282"
-            y="64"
-            width="22"
-            height="16"
-            rx="1"
-            fill="#93C5E8"
-            opacity="0.6"
-          />
-          <rect
-            x="316"
-            y="64"
-            width="22"
-            height="16"
-            rx="1"
-            fill="#93C5E8"
-            opacity="0.6"
-          />
-
-          <!-- House 3 right -->
-          <polygon
-            points="830,30 960,30 1010,90 780,90"
-            fill="#2D3748"
-          />
-          <polygon
-            points="834,34 956,34 1004,87 784,87"
-            fill="#3D4F5C"
-          />
-          <rect
-            x="860"
-            y="46"
-            width="36"
-            height="22"
-            rx="2"
-            fill="#1E3A5F"
-            opacity="0.85"
-          />
-          <rect
-            x="860"
-            y="46"
-            width="36"
-            height="22"
-            rx="2"
-            fill="none"
-            stroke="#60A5D8"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-          <rect
-            x="903"
-            y="51"
-            width="36"
-            height="22"
-            rx="2"
-            fill="#1E3A5F"
-            opacity="0.85"
-          />
-          <rect
-            x="903"
-            y="51"
-            width="36"
-            height="22"
-            rx="2"
-            fill="none"
-            stroke="#60A5D8"
-            stroke-width="0.5"
-            opacity="0.5"
-          />
-
-          <rect
-            x="844"
-            y="62"
-            width="105"
-            height="28"
-            fill="#374151"
-          />
-          <rect
-            x="857"
-            y="68"
-            width="22"
-            height="16"
-            rx="1"
-            fill="#93C5E8"
-            opacity="0.6"
-          />
-          <rect
-            x="891"
-            y="68"
-            width="22"
-            height="16"
-            rx="1"
-            fill="#93C5E8"
-            opacity="0.6"
-          />
-
-          <!-- trees right -->
-          <rect
-            x="1140"
-            y="62"
-            width="8"
-            height="32"
-            fill="#1A3A1A"
-          />
-          <polygon
-            points="1144,26 1129,66 1159,66"
-            fill="#256325"
-          />
-          <polygon
-            points="1144,14 1125,55 1163,55"
-            fill="#1E4A1E"
-          />
-
-          <rect
-            x="1100"
-            y="68"
-            width="6"
-            height="26"
-            fill="#1A3A1A"
-          />
-          <polygon
-            points="1103,38 1092,72 1114,72"
-            fill="#256325"
-          />
-
-          <!-- foreground grass -->
-          <rect
-            x="0"
-            y="88"
-            width="1200"
-            height="42"
-            fill="#1A3010"
-          />
-          <rect
-            x="0"
-            y="94"
-            width="1200"
-            height="36"
-            fill="#1E3A12"
-          />
-        </svg>
-      </div>
 
       <div class="hero-content">
         <div class="badge"><span class="badge-dot"></span>Solar Calculator Thailand</div>
@@ -1234,64 +828,107 @@
 
     <!-- CONTENT -->
     <div class="wrap">
-      <!-- SAVE HERO CARD -->
-      <div class="save-card">
-        <div class="save-top">
-          <div>
-            <p class="eyebrow">ประหยัดค่าไฟต่อปี (ประมาณการ)</p>
+      <div class="results-col">
+        <!-- SAVE HERO CARD -->
+        <div class="save-card">
+          <div class="save-top">
+            <div>
+              <p class="eyebrow">ประหยัดค่าไฟต่อปี (ประมาณการ)</p>
+              <p
+                class="big-num"
+                id="heroSave"
+              >
+                –
+              </p>
+              <p class="big-unit">บาท / ปี</p>
+            </div>
+            <div class="save-pills">
+              <div class="pill">⏱ คืนทุนใน <strong id="pillPayback">–</strong> ปี</div>
+              <div class="pill">⚡ ผลิตได้ <strong id="pillKwh">–</strong> kWh/ปี</div>
+              <div class="pill">🏗 ต้นทุน <strong id="pillCost">–</strong> บาท</div>
+            </div>
+          </div>
+          <div class="pct-row">
+            <div class="pct-bar">
+              <div
+                class="pct-fill"
+                id="pctFill"
+                style="width: 0%"
+              ></div>
+            </div>
+            <span
+              class="pct-label"
+              id="pctLabel"
+              >– % ของค่าไฟทั้งปี</span
+            >
+          </div>
+        </div>
+
+        <!-- METRICS -->
+        <div class="metrics-3">
+          <div class="metric m-kwh">
+            <p class="metric-label">⚡ ผลิตไฟต่อปี</p>
             <p
-              class="big-num"
-              id="heroSave"
+              class="metric-val blue"
+              id="m1"
             >
               –
             </p>
-            <p class="big-unit">บาท / ปี</p>
+            <p class="metric-unit">kWh</p>
           </div>
-          <div class="save-pills">
-            <div class="pill">⏱ คืนทุนใน <strong id="pillPayback">–</strong> ปี</div>
-            <div class="pill">⚡ ผลิตได้ <strong id="pillKwh">–</strong> kWh/ปี</div>
-            <div class="pill">🏗 ต้นทุน <strong id="pillCost">–</strong> บาท</div>
+          <div class="metric m-payback">
+            <p class="metric-label">⏱ คืนทุนใน</p>
+            <p
+              class="metric-val amber"
+              id="m3"
+            >
+              –
+            </p>
+            <p class="metric-unit">ปี</p>
+          </div>
+          <div class="metric m-cost">
+            <p class="metric-label">💸 เงินลงทุน</p>
+            <p
+              class="metric-val orange"
+              id="m4"
+            >
+              –
+            </p>
+            <p class="metric-unit">บาท</p>
           </div>
         </div>
-        <div class="pct-row">
-          <div class="pct-bar">
-            <div
-              class="pct-fill"
-              id="pctFill"
-              style="width: 0%"
-            ></div>
+
+        <div class="net-card">
+          <div class="net-grid">
+            <div>
+              <p class="net-label">📈 กำไรสุทธิ 25 ปี</p>
+              <p
+                class="net-val"
+                id="m5"
+              >
+                –
+              </p>
+              <p class="net-unit">บาท (หลังหักต้นทุน)</p>
+            </div>
+            <div>
+              <p class="net-label">📅 ประหยัดต่อเดือน</p>
+              <p
+                class="net-val neutral"
+                id="m6"
+              >
+                –
+              </p>
+              <p class="net-unit">บาท / เดือน</p>
+            </div>
           </div>
-          <span
-            class="pct-label"
-            id="pctLabel"
-            >– % ของค่าไฟทั้งปี</span
-          >
         </div>
       </div>
 
       <!-- INPUTS -->
-      <div class="card">
+      <div class="card inputs-card">
         <p class="section-title"><i></i>ปรับค่าตัวแปรของบ้านคุณ</p>
 
-        <div class="slider-item">
-          <div>
-            <p class="slider-name">⚡ ขนาดระบบโซล่า</p>
-            <input
-              type="range"
-              id="sysSize"
-              min="1"
-              max="20"
-              step="0.5"
-              value="5"
-            />
-          </div>
-          <div
-            class="val-box"
-            id="sysSizeVal"
-          >
-            5 kWp
-          </div>
-        </div>
+        <p class="group-title">🏠 บ้านของคุณ</p>
         <div class="slider-item">
           <div>
             <p class="slider-name">💡 ค่าไฟปัจจุบัน (บาท/เดือน)</p>
@@ -1313,119 +950,180 @@
         </div>
         <div class="slider-item">
           <div>
-            <p class="slider-name">🔌 อัตราค่าไฟ (บาท/หน่วย)</p>
+            <p class="slider-name">🌤 สัดส่วนการใช้ไฟเวลากลางวัน</p>
             <input
               type="range"
-              id="rate"
-              min="3"
-              max="6"
-              step="0.1"
-              value="4.5"
+              id="dayShare"
+              min="10"
+              max="100"
+              step="5"
+              value="60"
             />
+            <p class="tariff-note">
+              ไม่มีแบตเตอรี่ โซลาร์ลดได้เฉพาะไฟที่ใช้ตอนกลางวัน · บ้านมีคนอยู่หรือเปิดแอร์กลางวัน
+              ใช้ค่าสูง · ออกไปทำงานทั้งวัน ใช้ค่าต่ำ
+            </p>
           </div>
           <div
             class="val-box"
+            id="dayShareVal"
+          >
+            60%
+          </div>
+        </div>
+        <div class="slider-item">
+          <div>
+            <p class="slider-name">🔌 การไฟฟ้า · ค่าไฟเฉลี่ยตอนนี้</p>
+            <select
+              class="tariff-select"
+              id="utility"
+              aria-label="การไฟฟ้า"
+            >
+              <option value="mea">กฟน. (กรุงเทพฯ นนทบุรี สมุทรปราการ)</option>
+              <option value="pea">กฟภ. (ต่างจังหวัด)</option>
+            </select>
+            <p
+              class="tariff-note"
+              id="tariffNote"
+            ></p>
+          </div>
+          <div
+            class="val-box val-info"
             id="rateVal"
           >
-            4.50 ฿
+            – ฿/หน่วย
           </div>
         </div>
-        <div class="slider-item">
+
+        <p class="group-title">☀️ ระบบโซลาร์</p>
+        <div class="slider-item row-stack">
           <div>
-            <p class="slider-name">☀️ ชั่วโมงแสงแดดต่อวัน</p>
-            <input
-              type="range"
-              id="sun"
-              min="3"
-              max="6"
-              step="0.1"
-              value="4.5"
-            />
+            <p class="slider-name">🔋 ระบบไฟของบ้าน</p>
+            <div
+              class="size-chips phase-chips"
+              role="radiogroup"
+              aria-label="ระบบไฟของบ้าน"
+            >
+              <label
+                ><input
+                  type="radio"
+                  name="phase"
+                  value="1"
+                  checked
+                /><span>1 เฟส</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="phase"
+                  value="3"
+                /><span>3 เฟส</span></label
+              >
+            </div>
+            <p class="tariff-note">
+              บ้านทั่วไปเป็นไฟ 1 เฟส · 1 เฟสติดได้ 3–10 kWp · 3 เฟสติดได้ 5–25 kWp
+            </p>
+          </div>
+        </div>
+        <div class="slider-item row-stack">
+          <div>
+            <p class="slider-name">⚡ ขนาดระบบโซล่า</p>
+            <div
+              class="size-chips"
+              id="sysSize"
+              role="radiogroup"
+              aria-label="ขนาดระบบโซล่า"
+            >
+              <label
+                ><input
+                  type="radio"
+                  name="sysSize"
+                  value="3"
+                /><span>3</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="sysSize"
+                  value="5"
+                  checked
+                /><span>5</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="sysSize"
+                  value="10"
+                /><span>10</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="sysSize"
+                  value="15"
+                /><span>15</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="sysSize"
+                  value="20"
+                /><span>20</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="sysSize"
+                  value="25"
+                /><span>25</span></label
+              >
+            </div>
+            <p class="tariff-note">หน่วย kWp · ขนาดที่กดไม่ได้ ไม่มีแพ็กเกจสำหรับระบบไฟที่เลือก</p>
           </div>
           <div
-            class="val-box"
-            id="sunVal"
+            class="val-box val-info"
+            id="sysSizeVal"
           >
-            4.5 ชม.
+            –
           </div>
         </div>
-        <div class="slider-item">
+        <div class="slider-item row-stack">
           <div>
-            <p class="slider-name">🏗 ต้นทุนติดตั้ง (บาท/Wp)</p>
-            <input
-              type="range"
-              id="costPw"
-              min="20"
-              max="50"
-              step="1"
-              value="35"
-            />
+            <p class="slider-name">🏗 ราคาติดตั้ง (รวม VAT)</p>
+            <p
+              class="tariff-note"
+              id="costNote"
+            ></p>
+            <div class="contact-note">
+              <p>
+                💬 ราคานี้เป็นราคาประมาณ หากต้องการราคาที่แน่นอน รบกวนทักสอบถามทาง LINE OA Global
+                Byte เพื่อสำรวจหน้างานและออกใบเสนอราคา
+              </p>
+              <a
+                class="line-btn"
+                href="https://line.me/R/ti/p/@globalbyteshop"
+                target="_blank"
+                rel="noopener"
+                >ทัก LINE @Globalbyteshop</a
+              >
+            </div>
           </div>
           <div
-            class="val-box"
+            class="val-box val-info"
             id="costPwVal"
           >
-            35 ฿/Wp
+            –
           </div>
         </div>
-      </div>
-
-      <!-- METRICS -->
-      <div class="metrics-3">
-        <div class="metric m-kwh">
-          <p class="metric-label">⚡ ผลิตไฟต่อปี</p>
-          <p
-            class="metric-val blue"
-            id="m1"
-          >
-            –
-          </p>
-          <p class="metric-unit">kWh</p>
-        </div>
-        <div class="metric m-payback">
-          <p class="metric-label">⏱ คืนทุนใน</p>
-          <p
-            class="metric-val amber"
-            id="m3"
-          >
-            –
-          </p>
-          <p class="metric-unit">ปี</p>
-        </div>
-        <div class="metric m-cost">
-          <p class="metric-label">💸 เงินลงทุน</p>
-          <p
-            class="metric-val orange"
-            id="m4"
-          >
-            –
-          </p>
-          <p class="metric-unit">บาท</p>
-        </div>
-      </div>
-
-      <div class="net-card">
-        <div class="net-grid">
+        <div class="slider-item">
           <div>
-            <p class="net-label">📈 กำไรสุทธิ 25 ปี</p>
-            <p
-              class="net-val"
-              id="m5"
-            >
-              –
+            <p class="slider-name">🌞 ชั่วโมงแสงแดดต่อวัน (ค่าคงที่)</p>
+            <p class="tariff-note">
+              ไทยได้แดดเฉลี่ยทั้งปีราว 5 ชม./วัน (รังสีรวม 18–19 MJ/m² ต่อวัน) แต่หน้าฝน ส.ค.–ก.ย.
+              เหลือราว 4 ชม. จึงใช้ 4 ชม. ทั้งปี เผื่อฝน เมฆ ฝุ่น และหลังคาที่ไม่ได้หันทิศใต้
             </p>
-            <p class="net-unit">บาท (หลังหักต้นทุน)</p>
           </div>
-          <div>
-            <p class="net-label">📅 ประหยัดต่อเดือน</p>
-            <p
-              class="net-val neutral"
-              id="m6"
-            >
-              –
-            </p>
-            <p class="net-unit">บาท / เดือน</p>
-          </div>
+          <div class="val-box val-info">4 ชม.</div>
         </div>
       </div>
 
@@ -1481,6 +1179,8 @@
           <div class="a-item"><span class="a-key">ค่าไฟปรับขึ้น</span>3% ต่อปีเฉลี่ย</div>
           <div class="a-item"><span class="a-key">ระบบ</span>On-grid ไม่มีแบตเตอรี่</div>
           <div class="a-item"><span class="a-key">ประสิทธิภาพ</span>80% (System eff.)</div>
+          <div class="a-item"><span class="a-key">แสงแดด</span>4 ชม./วัน ทั้งปี</div>
+          <div class="a-item"><span class="a-key">ไฟส่วนเกิน</span>ไม่ขายคืน ไม่นับเป็นเงิน</div>
           <div class="a-item"><span class="a-key">บำรุงรักษา</span>ไม่รวม ~2,000 ฿/ปี</div>
           <div class="a-item"><span class="a-key">อายุแผง</span>25 ปี</div>
         </div>
@@ -1506,26 +1206,140 @@
         el.style.background = `linear-gradient(90deg,#22C55E ${pct}%,#E2E8F0 ${pct}%)`;
       }
 
+      // Residential tariff from the Sep 2026 bill (ERC decision 5 Aug 2026). MEA and PEA share
+      // the same rates; only the tariff codes differ. Energy bands are progressive (baht/unit).
+      const TARIFF = {
+        ft: 0.1623,
+        vat: 0.07,
+        t11: {
+          service: 8.19,
+          bands: [
+            [15, 2.3488],
+            [10, 2.9882],
+            [175, 3.0],
+            [200, 4.1584],
+            [Infinity, 4.3583],
+          ],
+          code: { mea: "1.1", pea: "1.1.1" },
+        },
+        t12: {
+          service: 24.62,
+          bands: [
+            [200, 3.0],
+            [200, 4.1584],
+            [Infinity, 4.3583],
+          ],
+          code: { mea: "1.2", pea: "1.1.2" },
+        },
+      };
+      // Peak sun hours per day, fixed: Thai yearly mean is ~5 h (18-19 MJ/m2/day) but the
+      // Aug-Sep rainy months drop to ~4 h, so 4 h keeps the estimate on the safe side.
+      const SUN_HOURS = 4;
+      // Installed package price incl. VAT by system size (market packages, Dec 2026).
+      // Single-phase packages stop at 10 kWp; three-phase starts at 5 kWp.
+      // Three-phase 20-25 kWp have no market package and are extrapolated at 22 baht/Wp.
+      const INSTALL_PRICE = {
+        1: {
+          3: { price: 97000 },
+          5: { price: 128000 },
+          10: { price: 223000 },
+        },
+        3: {
+          5: { price: 151000 },
+          10: { price: 235000 },
+          15: { price: 332000 },
+          20: { price: 440000, estimate: true },
+          25: { price: 550000, estimate: true },
+        },
+      };
+      // Enable only the sizes the chosen phase has a package for; move off a disabled size.
+      function syncSizes(phase) {
+        const prices = INSTALL_PRICE[phase];
+        const radios = [...document.querySelectorAll('input[name="sysSize"]')];
+        radios.forEach((r) => {
+          r.disabled = !prices[r.value];
+        });
+        const current = radios.find((r) => r.checked);
+        if (!current || current.disabled) {
+          const target = current ? parseFloat(current.value) : 5;
+          const options = radios.filter((r) => !r.disabled);
+          options.sort(
+            (a, b) =>
+              Math.abs(parseFloat(a.value) - target) - Math.abs(parseFloat(b.value) - target),
+          );
+          options[0].checked = true;
+        }
+      }
+      function monthlyBill(units, t) {
+        let energy = 0,
+          left = units;
+        for (const [size, price] of t.bands) {
+          const u = Math.min(left, size);
+          energy += u * price;
+          left -= u;
+          if (left <= 0) break;
+        }
+        return (energy + t.service + units * TARIFF.ft) * (1 + TARIFF.vat);
+      }
+      function unitsForBill(bill, t) {
+        if (bill <= monthlyBill(0, t)) return 0;
+        let lo = 0,
+          hi = 100000;
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2;
+          if (monthlyBill(mid, t) < bill) lo = mid;
+          else hi = mid;
+        }
+        return lo;
+      }
       function calc() {
-        const kWp = parseFloat(document.getElementById("sysSize").value);
+        syncSizes(document.querySelector('input[name="phase"]:checked').value);
+        const kWp = parseFloat(document.querySelector('input[name="sysSize"]:checked').value);
         const bill = parseFloat(document.getElementById("bill").value);
-        const rate = parseFloat(document.getElementById("rate").value);
-        const sun = parseFloat(document.getElementById("sun").value);
-        const costPw = parseFloat(document.getElementById("costPw").value);
+        const utility = document.getElementById("utility").value;
+        // Tariff follows the bill: up to 150 units a month bills as 1.1, above as 1.2.
+        const t = unitsForBill(bill, TARIFF.t11) <= 150 ? TARIFF.t11 : TARIFF.t12;
+        const units = unitsForBill(bill, t);
+        const avgPerUnit = units > 0 ? bill / units : 0;
+        const sun = SUN_HOURS;
+        const phase = document.querySelector('input[name="phase"]:checked').value;
+        const pkg = INSTALL_PRICE[phase][kWp];
+        const totalCost = pkg.price;
+        const costPw = totalCost / (kWp * 1000);
+        document.getElementById("costNote").textContent =
+          "ระบบ " +
+          phase +
+          " เฟส · ราคาแพ็กเกจติดตั้งพร้อมแผง อินเวอร์เตอร์ และค่าติดตั้ง" +
+          (pkg.estimate ? " · ขนาดนี้ประมาณจาก 22 ฿/Wp" : " · อ้างอิงราคาตลาด ธ.ค. 69");
+        // Solar cuts the most expensive units first; units beyond own use earn nothing here.
+        const solarMonthly = (kWp * sun * 365 * 0.8) / 12;
+        // Without a battery, solar only offsets units used in daylight.
+        const dayShare = parseFloat(document.getElementById("dayShare").value) / 100;
+        const offset = Math.min(solarMonthly, units * dayShare);
+        const saved = monthlyBill(units, t) - monthlyBill(units - offset, t);
+        const rate = solarMonthly > 0 ? saved / solarMonthly : 0;
+        const over =
+          solarMonthly > offset ? " · ไฟที่ผลิตเกินการใช้ตอนกลางวันไม่นับเป็นเงินประหยัด" : "";
+        document.getElementById("tariffNote").textContent =
+          "ประเภท " +
+          t.code[utility] +
+          " · ใช้ไฟประมาณ " +
+          fmt(units) +
+          " หน่วย/เดือน · รวม Ft ค่าบริการ และ VAT 7% (อัตรา ก.ย. 69)" +
+          over;
 
-        ["sysSize", "bill", "rate", "sun", "costPw"].forEach((id) =>
-          updateSliderBg(document.getElementById(id)),
-        );
+        ["bill", "dayShare"].forEach((id) => updateSliderBg(document.getElementById(id)));
 
-        document.getElementById("sysSizeVal").textContent = kWp + " kWp";
+        document.getElementById("sysSizeVal").textContent =
+          "≈ " + fmt(solarMonthly) + " หน่วย/เดือน";
         document.getElementById("billVal").textContent = fmt(bill) + " ฿";
-        document.getElementById("rateVal").textContent = rate.toFixed(2) + " ฿";
-        document.getElementById("sunVal").textContent = sun.toFixed(1) + " ชม.";
-        document.getElementById("costPwVal").textContent = costPw + " ฿/Wp";
+        document.getElementById("dayShareVal").textContent = Math.round(dayShare * 100) + "%";
+        document.getElementById("rateVal").textContent = avgPerUnit.toFixed(2) + " ฿/หน่วย";
+        document.getElementById("costPwVal").textContent =
+          fmt(totalCost) + " ฿ (" + costPw.toFixed(1) + " ฿/Wp)";
 
         const annualKwh = kWp * sun * 365 * 0.8;
         const annualSave = annualKwh * rate;
-        const totalCost = kWp * 1000 * costPw;
         const payback = totalCost / annualSave;
         const monthly = annualSave / 12;
         const annualBill = bill * 12;
@@ -1645,11 +1459,15 @@
         });
       }
 
-      ["sysSize", "bill", "rate", "sun", "costPw"].forEach((id) => {
+      ["bill", "dayShare"].forEach((id) => {
         const el = document.getElementById(id);
         el.addEventListener("input", calc);
         updateSliderBg(el);
       });
+      document.getElementById("utility").addEventListener("change", calc);
+      document
+        .querySelectorAll('input[name="sysSize"], input[name="phase"]')
+        .forEach((el) => el.addEventListener("change", calc));
       calc();
     </script>
   </body>
