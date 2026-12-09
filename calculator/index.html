@@ -187,7 +187,7 @@
         top: 0;
         left: 0;
         right: 0;
-        height: 4px;
+        height: 8px;
         background: linear-gradient(90deg, var(--sun), var(--green2), #3b82f6);
       }
 
@@ -220,30 +220,6 @@
         font-size: 13px;
         color: var(--ink3);
         margin-top: 6px;
-      }
-
-      .save-pills {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        align-items: flex-end;
-      }
-
-      .pill {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        padding: 6px 14px;
-        font-size: 12px;
-        color: var(--ink3);
-        white-space: nowrap;
-      }
-      .pill strong {
-        color: var(--ink);
-        font-weight: 600;
       }
 
       /* progress */
@@ -335,19 +311,19 @@
           var(--green2) var(--pct, 50%),
           var(--border) var(--pct, 50%)
         );
-        border-radius: 2px;
+        border-radius: 4px;
         outline: none;
         cursor: pointer;
       }
 
       input[type="range"]::-webkit-slider-thumb {
         -webkit-appearance: none;
-        width: 20px;
-        height: 20px;
+        width: 26px;
+        height: 26px;
         border-radius: 50%;
         background: var(--white);
-        border: 2.5px solid var(--green);
-        box-shadow: 0 1px 4px rgba(22, 163, 74, 0.3);
+        border: 3px solid var(--green);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
         cursor: pointer;
         transition:
           transform 0.12s,
@@ -362,21 +338,11 @@
         height: 20px;
         border-radius: 50%;
         background: var(--white);
-        border: 2.5px solid var(--green);
+        border: 3px solid var(--green);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
         cursor: pointer;
       }
 
-      .tariff-select {
-        width: 100%;
-        padding: 7px 10px;
-        font: inherit;
-        font-size: 13px;
-        color: var(--ink2);
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        cursor: pointer;
-      }
       .tariff-note {
         margin-top: 6px;
         font-size: 11px;
@@ -398,29 +364,10 @@
       .group-title + .slider-item {
         padding-top: 0.9rem;
       }
-      .tariff-select {
-        appearance: none;
-        -webkit-appearance: none;
-        background-image: linear-gradient(45deg, transparent 50%, var(--ink3) 50%),
-          linear-gradient(135deg, var(--ink3) 50%, transparent 50%);
-        background-position:
-          calc(100% - 16px) 50%,
-          calc(100% - 11px) 50%;
-        background-size: 5px 5px;
-        background-repeat: no-repeat;
-        padding-right: 32px !important;
-        transition:
-          border-color 0.15s,
-          box-shadow 0.15s;
-      }
-      .tariff-select:hover {
-        border-color: var(--border2);
-      }
-      .tariff-select:focus-visible,
       .size-chips input:focus-visible + span {
         outline: none;
-        border-color: var(--green2);
-        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
       }
       .size-chips {
         display: grid;
@@ -489,7 +436,7 @@
         font-weight: 600;
         color: var(--ink2);
         background: var(--white);
-        border: 1px solid var(--border);
+        border: 1.5px solid var(--border2);
         border-radius: var(--radius);
         transition:
           background 0.15s,
@@ -497,7 +444,11 @@
           color 0.15s;
       }
       .size-chips label:hover span {
-        border-color: var(--green2);
+        border-color: var(--green);
+        background: var(--green-pale);
+      }
+      .size-chips label:hover input:checked + span {
+        background: var(--green);
       }
       .size-chips input:checked + span {
         background: var(--green);
@@ -510,6 +461,134 @@
         border-color: var(--border);
         color: var(--ink2);
       }
+      .edit-tag {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 1px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--green);
+        border: 1px solid var(--green);
+        border-radius: 100px;
+        vertical-align: middle;
+      }
+      .is-fixed,
+      .val-box.is-fixed {
+        color: var(--ink3);
+      }
+      .slider-item.is-fixed {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 0.8rem 0.9rem;
+        margin-top: 0.6rem;
+        border-bottom: none;
+      }
+      .slider-item.is-fixed:last-child {
+        padding-bottom: 0.8rem;
+      }
+      .slider-item.is-fixed .slider-name {
+        color: var(--ink3);
+      }
+      .val-box.is-fixed {
+        background: var(--surface);
+        border-color: var(--border);
+        font-weight: 500;
+      }
+      .num-field {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        color: var(--ink2);
+      }
+      .num-field input {
+        width: 104px;
+        padding: 7px 10px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        text-align: right;
+        color: var(--ink);
+        background: var(--white);
+        border: 1.5px solid var(--border2);
+        border-radius: var(--radius);
+      }
+      .num-field input:hover {
+        border-color: var(--ink4);
+      }
+      .num-field input:focus {
+        outline: none;
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+      }
+      .size-hint {
+        margin-top: 8px;
+        padding: 8px 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #854d0e;
+        background: #fefce8;
+        border: 1px solid #fde68a;
+        border-radius: var(--radius);
+      }
+      .size-hint[hidden] {
+        display: none;
+      }
+      .price-block {
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .price-big {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        color: var(--green);
+      }
+      .price-sub {
+        font-size: 13px;
+        color: var(--ink3);
+      }
+
+      /* ── KPI ── */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+      .kpi {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius2);
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+      .kpi-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 6px;
+      }
+      .kpi-val {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: #0f172a;
+      }
+      .kpi-val.kpi-green {
+        color: var(--green);
+      }
+      .kpi-val.kpi-green.neg {
+        color: #dc2626;
+      }
+      .kpi-unit {
+        font-size: 12px;
+        color: #475569;
+        margin-top: 3px;
+      }
 
       @media (max-width: 560px) {
         .slider-item.row-stack {
@@ -521,7 +600,7 @@
         }
       }
 
-      /* mobile: savings card, then inputs, then the other results */
+      /* mobile: inputs, then the key figures, the savings card and the chart */
       .wrap {
         display: flex;
         flex-direction: column;
@@ -529,14 +608,11 @@
       .results-col {
         display: contents;
       }
-      .save-card {
-        order: 1;
-      }
       .inputs-card {
         order: 2;
       }
-      .metrics-3,
-      .net-card,
+      .save-card,
+      .kpi-grid,
       .chart-card,
       .assumptions {
         order: 3;
@@ -566,6 +642,7 @@
         .results-col {
           display: block;
         }
+        .save-card,
         .chart-card,
         .assumptions {
           grid-column: 1 / -1;
@@ -589,112 +666,6 @@
         text-align: center;
         min-width: 96px;
         white-space: nowrap;
-      }
-
-      /* ── METRICS ── */
-      .metrics-3 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-      .metrics-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 1rem;
-      }
-
-      .metric {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: var(--radius2);
-        padding: 1.1rem 1rem;
-        box-shadow: var(--shadow);
-        position: relative;
-        overflow: hidden;
-      }
-      .metric::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        border-radius: 0 0 var(--radius2) var(--radius2);
-      }
-      .m-kwh::after {
-        background: linear-gradient(90deg, #3b82f6, transparent);
-      }
-      .m-payback::after {
-        background: linear-gradient(90deg, var(--sun), transparent);
-      }
-      .m-cost::after {
-        background: linear-gradient(90deg, var(--orange), transparent);
-      }
-
-      .metric-label {
-        font-size: 11px;
-        color: var(--ink4);
-        font-weight: 500;
-        margin-bottom: 7px;
-      }
-      .metric-val {
-        font-size: 1.35rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-      }
-      .metric-val.blue {
-        color: #2563eb;
-      }
-      .metric-val.amber {
-        color: #d97706;
-      }
-      .metric-val.orange {
-        color: var(--orange);
-      }
-      .metric-unit {
-        font-size: 11px;
-        color: var(--ink4);
-        margin-top: 3px;
-      }
-
-      /* net card */
-      .net-card {
-        background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
-        border: 1px solid #bbf7d0;
-        border-radius: var(--radius2);
-        padding: 1.4rem 1.5rem;
-        margin-bottom: 1rem;
-        box-shadow: var(--shadow);
-      }
-      .net-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-      }
-      .net-label {
-        font-size: 11px;
-        color: var(--green);
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-bottom: 6px;
-      }
-      .net-val {
-        font-size: 1.6rem;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        color: var(--green);
-      }
-      .net-val.neutral {
-        color: var(--ink2);
-      }
-      .net-unit {
-        font-size: 11px;
-        color: var(--ink3);
-        margin-top: 3px;
       }
 
       /* ── CHART ── */
@@ -795,15 +766,6 @@
       }
 
       @media (max-width: 500px) {
-        .metrics-3 {
-          grid-template-columns: 1fr 1fr;
-        }
-        .net-grid {
-          grid-template-columns: 1fr;
-        }
-        .save-pills {
-          display: none;
-        }
         .a-grid {
           grid-template-columns: 1fr;
         }
@@ -829,97 +791,47 @@
     <!-- CONTENT -->
     <div class="wrap">
       <div class="results-col">
-        <!-- SAVE HERO CARD -->
-        <div class="save-card">
-          <div class="save-top">
-            <div>
-              <p class="eyebrow">ประหยัดค่าไฟต่อปี (ประมาณการ)</p>
-              <p
-                class="big-num"
-                id="heroSave"
-              >
-                –
-              </p>
-              <p class="big-unit">บาท / ปี</p>
-            </div>
-            <div class="save-pills">
-              <div class="pill">⏱ คืนทุนใน <strong id="pillPayback">–</strong> ปี</div>
-              <div class="pill">⚡ ผลิตได้ <strong id="pillKwh">–</strong> kWh/ปี</div>
-              <div class="pill">🏗 ต้นทุน <strong id="pillCost">–</strong> บาท</div>
-            </div>
-          </div>
-          <div class="pct-row">
-            <div class="pct-bar">
-              <div
-                class="pct-fill"
-                id="pctFill"
-                style="width: 0%"
-              ></div>
-            </div>
-            <span
-              class="pct-label"
-              id="pctLabel"
-              >– % ของค่าไฟทั้งปี</span
-            >
-          </div>
-        </div>
-
-        <!-- METRICS -->
-        <div class="metrics-3">
-          <div class="metric m-kwh">
-            <p class="metric-label">⚡ ผลิตไฟต่อปี</p>
+        <!-- KPI -->
+        <div class="kpi-grid">
+          <div class="kpi">
+            <p class="kpi-label">📅 ประหยัดต่อเดือน</p>
             <p
-              class="metric-val blue"
-              id="m1"
+              class="kpi-val"
+              id="m6"
             >
               –
             </p>
-            <p class="metric-unit">kWh</p>
+            <p class="kpi-unit">บาท / เดือน</p>
           </div>
-          <div class="metric m-payback">
-            <p class="metric-label">⏱ คืนทุนใน</p>
+          <div class="kpi">
+            <p class="kpi-label">⏱ คืนทุน</p>
             <p
-              class="metric-val amber"
+              class="kpi-val"
               id="m3"
             >
               –
             </p>
-            <p class="metric-unit">ปี</p>
+            <p class="kpi-unit">จากค่าติดตั้งที่เลือก</p>
           </div>
-          <div class="metric m-cost">
-            <p class="metric-label">💸 เงินลงทุน</p>
+          <div class="kpi">
+            <p class="kpi-label">📈 กำไรสุทธิ 25 ปี</p>
             <p
-              class="metric-val orange"
-              id="m4"
+              class="kpi-val kpi-green"
+              id="m5"
             >
               –
             </p>
-            <p class="metric-unit">บาท</p>
+            <p class="kpi-unit">บาท (หลังหักค่าติดตั้ง)</p>
           </div>
-        </div>
-
-        <div class="net-card">
-          <div class="net-grid">
-            <div>
-              <p class="net-label">📈 กำไรสุทธิ 25 ปี</p>
-              <p
-                class="net-val"
-                id="m5"
-              >
-                –
-              </p>
-              <p class="net-unit">บาท (หลังหักต้นทุน)</p>
-            </div>
-            <div>
-              <p class="net-label">📅 ประหยัดต่อเดือน</p>
-              <p
-                class="net-val neutral"
-                id="m6"
-              >
-                –
-              </p>
-              <p class="net-unit">บาท / เดือน</p>
-            </div>
+          <div class="kpi">
+            <p class="kpi-label">⚡ ไฟที่ผลิตได้ต่อปี</p>
+            <p
+              class="kpi-val"
+              id="m1"
+            >
+              –
+            </p>
+            <p class="kpi-unit">kWh / ปี</p>
           </div>
         </div>
       </div>
@@ -931,7 +843,9 @@
         <p class="group-title">🏠 บ้านของคุณ</p>
         <div class="slider-item">
           <div>
-            <p class="slider-name">💡 ค่าไฟปัจจุบัน (บาท/เดือน)</p>
+            <p class="slider-name">
+              💡 ค่าไฟปัจจุบัน (บาท/เดือน) <span class="edit-tag">ปรับได้</span>
+            </p>
             <input
               type="range"
               id="bill"
@@ -939,18 +853,28 @@
               max="20000"
               step="100"
               value="3000"
+              aria-label="ค่าไฟปัจจุบัน (บาท/เดือน)"
             />
           </div>
-          <div
-            class="val-box"
-            id="billVal"
-          >
-            3,000 ฿
+          <div class="num-field">
+            <input
+              type="number"
+              id="billNum"
+              min="500"
+              max="20000"
+              step="100"
+              value="3000"
+              inputmode="numeric"
+              aria-label="ค่าไฟปัจจุบัน (บาท/เดือน) ระบุตัวเลข"
+            />
+            <span>฿</span>
           </div>
         </div>
         <div class="slider-item">
           <div>
-            <p class="slider-name">🌤 สัดส่วนการใช้ไฟเวลากลางวัน</p>
+            <p class="slider-name">
+              🌤 สัดส่วนการใช้ไฟเวลากลางวัน <span class="edit-tag">ปรับได้</span>
+            </p>
             <input
               type="range"
               id="dayShare"
@@ -971,34 +895,10 @@
             60%
           </div>
         </div>
-        <div class="slider-item">
-          <div>
-            <p class="slider-name">🔌 การไฟฟ้า · ค่าไฟเฉลี่ยตอนนี้</p>
-            <select
-              class="tariff-select"
-              id="utility"
-              aria-label="การไฟฟ้า"
-            >
-              <option value="mea">กฟน. (กรุงเทพฯ นนทบุรี สมุทรปราการ)</option>
-              <option value="pea">กฟภ. (ต่างจังหวัด)</option>
-            </select>
-            <p
-              class="tariff-note"
-              id="tariffNote"
-            ></p>
-          </div>
-          <div
-            class="val-box val-info"
-            id="rateVal"
-          >
-            – ฿/หน่วย
-          </div>
-        </div>
-
         <p class="group-title">☀️ ระบบโซลาร์</p>
         <div class="slider-item row-stack">
           <div>
-            <p class="slider-name">🔋 ระบบไฟของบ้าน</p>
+            <p class="slider-name">🔋 ระบบไฟของบ้าน <span class="edit-tag">ปรับได้</span></p>
             <div
               class="size-chips phase-chips"
               role="radiogroup"
@@ -1021,13 +921,13 @@
               >
             </div>
             <p class="tariff-note">
-              บ้านทั่วไปเป็นไฟ 1 เฟส · 1 เฟสติดได้ 3–10 kWp · 3 เฟสติดได้ 5–25 kWp
+              บ้านทั่วไปเป็นไฟ 1 เฟส · 1 เฟสติดได้ 3–25 kWp · 3 เฟสติดได้ 5–25 kWp
             </p>
           </div>
         </div>
         <div class="slider-item row-stack">
           <div>
-            <p class="slider-name">⚡ ขนาดระบบโซล่า</p>
+            <p class="slider-name">⚡ ขนาดระบบโซล่า <span class="edit-tag">ปรับได้</span></p>
             <div
               class="size-chips"
               id="sysSize"
@@ -1078,6 +978,12 @@
                 /><span>25</span></label
               >
             </div>
+            <p
+              class="size-hint"
+              id="sizeHint"
+              role="status"
+              hidden
+            ></p>
             <p class="tariff-note">หน่วย kWp · ขนาดที่กดไม่ได้ ไม่มีแพ็กเกจสำหรับระบบไฟที่เลือก</p>
           </div>
           <div
@@ -1087,35 +993,37 @@
             –
           </div>
         </div>
-        <div class="slider-item row-stack">
-          <div>
-            <p class="slider-name">🏗 ราคาติดตั้ง (รวม VAT)</p>
-            <p
-              class="tariff-note"
-              id="costNote"
-            ></p>
-            <div class="contact-note">
-              <p>
-                💬 ราคานี้เป็นราคาประมาณ หากต้องการราคาที่แน่นอน รบกวนทักสอบถามทาง LINE OA Global
-                Byte เพื่อสำรวจหน้างานและออกใบเสนอราคา
-              </p>
-              <a
-                class="line-btn"
-                href="https://line.me/R/ti/p/@globalbyteshop"
-                target="_blank"
-                rel="noopener"
-                >ทัก LINE @Globalbyteshop</a
-              >
-            </div>
-          </div>
-          <div
-            class="val-box val-info"
+        <div class="price-block">
+          <p class="slider-name">🏗 ราคาติดตั้ง (รวม VAT)</p>
+          <p
+            class="price-big"
             id="costPwVal"
           >
             –
+          </p>
+          <p
+            class="price-sub"
+            id="costPerWp"
+          ></p>
+          <p
+            class="tariff-note"
+            id="costNote"
+          ></p>
+          <div class="contact-note">
+            <p>
+              💬 ราคานี้เป็นราคาประมาณ หากต้องการราคาที่แน่นอน รบกวนทักสอบถามทาง LINE OA Global Byte
+              เพื่อสำรวจหน้างานและออกใบเสนอราคา
+            </p>
+            <a
+              class="line-btn"
+              href="https://line.me/R/ti/p/@globalbyteshop"
+              target="_blank"
+              rel="noopener"
+              >ทัก LINE @Globalbyteshop</a
+            >
           </div>
         </div>
-        <div class="slider-item">
+        <div class="slider-item is-fixed">
           <div>
             <p class="slider-name">🌞 ชั่วโมงแสงแดดต่อวัน (ค่าคงที่)</p>
             <p class="tariff-note">
@@ -1128,6 +1036,36 @@
       </div>
 
       <!-- CHART -->
+      <!-- SAVE HERO CARD -->
+      <div class="save-card">
+        <div class="save-top">
+          <div>
+            <p class="eyebrow">ประหยัดค่าไฟต่อปี (ประมาณการ)</p>
+            <p
+              class="big-num"
+              id="heroSave"
+            >
+              –
+            </p>
+            <p class="big-unit">บาท / ปี</p>
+          </div>
+        </div>
+        <div class="pct-row">
+          <div class="pct-bar">
+            <div
+              class="pct-fill"
+              id="pctFill"
+              style="width: 0%"
+            ></div>
+          </div>
+          <span
+            class="pct-label"
+            id="pctLabel"
+            >– % ของค่าไฟทั้งปี</span
+          >
+        </div>
+      </div>
+
       <div class="chart-card">
         <div class="chart-header">
           <p
@@ -1207,7 +1145,7 @@
       }
 
       // Residential tariff from the Sep 2026 bill (ERC decision 5 Aug 2026). MEA and PEA share
-      // the same rates; only the tariff codes differ. Energy bands are progressive (baht/unit).
+      // the same rates. Energy bands are progressive (baht/unit).
       const TARIFF = {
         ft: 0.1623,
         vat: 0.07,
@@ -1220,7 +1158,6 @@
             [200, 4.1584],
             [Infinity, 4.3583],
           ],
-          code: { mea: "1.1", pea: "1.1.1" },
         },
         t12: {
           service: 24.62,
@@ -1229,20 +1166,22 @@
             [200, 4.1584],
             [Infinity, 4.3583],
           ],
-          code: { mea: "1.2", pea: "1.1.2" },
         },
       };
       // Peak sun hours per day, fixed: Thai yearly mean is ~5 h (18-19 MJ/m2/day) but the
       // Aug-Sep rainy months drop to ~4 h, so 4 h keeps the estimate on the safe side.
       const SUN_HOURS = 4;
       // Installed package price incl. VAT by system size (market packages, Dec 2026).
-      // Single-phase packages stop at 10 kWp; three-phase starts at 5 kWp.
-      // Three-phase 20-25 kWp have no market package and are extrapolated at 22 baht/Wp.
+      // Single-phase runs 3-25 kWp; three-phase starts at 5 kWp.
+      // Sizes with no market package (1-phase 15-25, 3-phase 20-25 kWp) are estimated at 22 baht/Wp.
       const INSTALL_PRICE = {
         1: {
           3: { price: 97000 },
           5: { price: 128000 },
           10: { price: 223000 },
+          15: { price: 330000, estimate: true },
+          20: { price: 440000, estimate: true },
+          25: { price: 550000, estimate: true },
         },
         3: {
           5: { price: 151000 },
@@ -1296,7 +1235,6 @@
         syncSizes(document.querySelector('input[name="phase"]:checked').value);
         const kWp = parseFloat(document.querySelector('input[name="sysSize"]:checked').value);
         const bill = parseFloat(document.getElementById("bill").value);
-        const utility = document.getElementById("utility").value;
         // Tariff follows the bill: up to 150 units a month bills as 1.1, above as 1.2.
         const t = unitsForBill(bill, TARIFF.t11) <= 150 ? TARIFF.t11 : TARIFF.t12;
         const units = unitsForBill(bill, t);
@@ -1318,66 +1256,79 @@
         const offset = Math.min(solarMonthly, units * dayShare);
         const saved = monthlyBill(units, t) - monthlyBill(units - offset, t);
         const rate = solarMonthly > 0 ? saved / solarMonthly : 0;
-        const over =
-          solarMonthly > offset ? " · ไฟที่ผลิตเกินการใช้ตอนกลางวันไม่นับเป็นเงินประหยัด" : "";
-        document.getElementById("tariffNote").textContent =
-          "ประเภท " +
-          t.code[utility] +
-          " · ใช้ไฟประมาณ " +
-          fmt(units) +
-          " หน่วย/เดือน · รวม Ft ค่าบริการ และ VAT 7% (อัตรา ก.ย. 69)" +
-          over;
+
+        // Oversize hint: smallest enabled size that covers daylight use, else the largest.
+        const need = units * dayShare;
+        const enabled = Object.keys(INSTALL_PRICE[phase])
+          .map(Number)
+          .sort((a, b) => a - b);
+        const fit = enabled.find((k) => (k * SUN_HOURS * 365 * 0.8) / 12 >= need);
+        const recommended = fit !== undefined ? fit : enabled[enabled.length - 1];
+        const sizeHint = document.getElementById("sizeHint");
+        if (recommended < kWp) {
+          sizeHint.textContent =
+            "ระบบนี้ผลิตไฟเกินที่ใช้ตอนกลางวัน · แนะนำ " +
+            recommended +
+            " kWp (ไฟส่วนเกินไม่นับเป็นเงินประหยัด)";
+          sizeHint.hidden = false;
+        } else {
+          sizeHint.hidden = true;
+        }
 
         ["bill", "dayShare"].forEach((id) => updateSliderBg(document.getElementById(id)));
 
         document.getElementById("sysSizeVal").textContent =
           "≈ " + fmt(solarMonthly) + " หน่วย/เดือน";
-        document.getElementById("billVal").textContent = fmt(bill) + " ฿";
         document.getElementById("dayShareVal").textContent = Math.round(dayShare * 100) + "%";
-        document.getElementById("rateVal").textContent = avgPerUnit.toFixed(2) + " ฿/หน่วย";
-        document.getElementById("costPwVal").textContent =
-          fmt(totalCost) + " ฿ (" + costPw.toFixed(1) + " ฿/Wp)";
+        document.getElementById("costPwVal").textContent = fmt(totalCost) + " ฿";
+        document.getElementById("costPerWp").textContent = "≈ " + costPw.toFixed(1) + " ฿/Wp";
 
         const annualKwh = kWp * sun * 365 * 0.8;
         const annualSave = annualKwh * rate;
-        const payback = totalCost / annualSave;
         const monthly = annualSave / 12;
         const annualBill = bill * 12;
         const pct = Math.min(100, (annualSave / annualBill) * 100);
 
+        // 25-year cumulative savings: year 1 at base rate and full output.
+        const labels = [],
+          cumSave = [],
+          costLine = [],
+          cumRaw = [];
+        let cum = 0,
+          cr = rate,
+          eff = 1.0;
+        for (let y = 1; y <= 25; y++) {
+          if (y > 1) {
+            eff *= 0.995;
+            cr *= 1.03;
+          }
+          cum += annualKwh * eff * cr;
+          cumRaw.push(cum);
+          labels.push("ปี " + y);
+          cumSave.push(Math.round(cum));
+          costLine.push(Math.round(totalCost));
+        }
+        // Single payback figure: linear interpolation inside the year the cost is recovered.
+        let payback = null;
+        const yBE = cumRaw.findIndex((c) => c >= totalCost) + 1;
+        if (yBE > 0) {
+          const prev = yBE === 1 ? 0 : cumRaw[yBE - 2];
+          payback = yBE - 1 + (totalCost - prev) / (cumRaw[yBE - 1] - prev);
+        }
+        const paybackText = payback === null ? "ยังไม่คืนทุนใน 25 ปี" : payback.toFixed(1) + " ปี";
+        const net25 = cumRaw[24] - totalCost;
+
         document.getElementById("heroSave").textContent = fmt(annualSave);
-        document.getElementById("pillPayback").textContent =
-          payback < 99 ? payback.toFixed(1) : ">99";
-        document.getElementById("pillKwh").textContent = fmt(annualKwh);
-        document.getElementById("pillCost").textContent = fmt(totalCost);
         document.getElementById("pctFill").style.width = pct + "%";
         document.getElementById("pctLabel").textContent = Math.round(pct) + "% ของค่าไฟทั้งปี";
         document.getElementById("m1").textContent = fmt(annualKwh);
-        document.getElementById("m3").textContent =
-          payback < 99 ? payback.toFixed(1) + " ปี" : ">99 ปี";
-        document.getElementById("m4").textContent = fmt(totalCost);
+        document.getElementById("m3").textContent = paybackText;
         document.getElementById("m6").textContent = fmt(monthly);
-
-        const labels = [],
-          cumSave = [],
-          costLine = [];
-        let cum = 0,
-          cr = rate,
-          eff = 1.0,
-          beIdx = -1;
-        for (let y = 1; y <= 25; y++) {
-          labels.push("ปี " + y);
-          eff *= 0.995;
-          cr *= 1.03;
-          cum += kWp * sun * 365 * 0.8 * eff * cr;
-          cumSave.push(Math.round(cum));
-          costLine.push(Math.round(totalCost));
-          if (beIdx < 0 && cum >= totalCost) beIdx = y;
-        }
-        const net25 = cumSave[24] - totalCost;
-        document.getElementById("m5").textContent = (net25 >= 0 ? "+" : "") + fmt(net25);
+        const m5 = document.getElementById("m5");
+        m5.textContent = (net25 >= 0 ? "+" : "") + fmt(net25);
+        m5.classList.toggle("neg", net25 < 0);
         document.getElementById("beBadge").textContent =
-          beIdx > 0 ? "คืนทุนปีที่ " + beIdx : "ยังไม่คืนทุน";
+          payback === null ? paybackText : "คืนทุน ~" + paybackText;
 
         if (chart) chart.destroy();
         const ctx = document.getElementById("chartCanvas").getContext("2d");
@@ -1459,12 +1410,34 @@
         });
       }
 
+      const billSlider = document.getElementById("bill");
+      const billNum = document.getElementById("billNum");
+      const BILL_MIN = 500,
+        BILL_MAX = 20000;
+      billSlider.addEventListener("input", () => {
+        billNum.value = billSlider.value;
+        calc();
+      });
+      billNum.addEventListener("input", () => {
+        const v = parseFloat(billNum.value);
+        if (v >= BILL_MIN && v <= BILL_MAX) {
+          billSlider.value = Math.round(v / 100) * 100;
+          calc();
+        }
+      });
+      billNum.addEventListener("change", () => {
+        let v = parseFloat(billNum.value);
+        if (isNaN(v)) v = parseFloat(billSlider.value);
+        v = Math.round(Math.min(BILL_MAX, Math.max(BILL_MIN, v)) / 100) * 100;
+        billNum.value = v;
+        billSlider.value = v;
+        calc();
+      });
       ["bill", "dayShare"].forEach((id) => {
         const el = document.getElementById(id);
-        el.addEventListener("input", calc);
+        if (id !== "bill") el.addEventListener("input", calc);
         updateSliderBg(el);
       });
-      document.getElementById("utility").addEventListener("change", calc);
       document
         .querySelectorAll('input[name="sysSize"], input[name="phase"]')
         .forEach((el) => el.addEventListener("change", calc));
