@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="../assets/gti-logo.png"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>GTI Energy Analytics</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef1f6;
+        --card: #ffffff;
+        --card-2: #f4f6fa;
+        --line: rgba(20, 21, 26, 0.08);
+        --ink: #14151a;
+        --ink-mid: rgba(20, 21, 26, 0.62);
+        --ink-dim: rgba(20, 21, 26, 0.4);
+        --on-accent: #ffffff;
+        --brand: #cc0000;
+        --solar: #f59e0b;
+        --solar-dim: rgba(245, 158, 11, 0.12);
+        --load: #2563eb;
+        --load-dim: rgba(37, 99, 235, 0.1);
+        --green: #16a34a;
+        --green-dim: rgba(22, 163, 74, 0.12);
+        --teal: #0d9488;
+        --violet: #7c3aed;
+        --red: #dc2626;
+        --red-dim: rgba(220, 38, 38, 0.1);
+        --track: rgba(20, 21, 26, 0.08);
+        --shadow: 0 1px 2px rgba(20, 21, 26, 0.04), 0 10px 24px -14px rgba(20, 21, 26, 0.14);
+        --font: "Inter", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 13px;
+      }
+      .main {
+        max-width: 1760px;
+        margin: 0 auto;
+        padding: 18px clamp(16px, 2vw, 28px) 22px;
+      }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        height: 38px;
+        width: auto;
+        display: block;
+      }
+      .brand-name {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .brand-sub {
+        font-size: 10.5px;
+        color: var(--ink-dim);
+        letter-spacing: 0.04em;
+        margin-top: 1px;
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 11.5px;
+        font-weight: 600;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        color: var(--ink-mid);
+      }
+      .chip.live {
+        background: var(--green-dim);
+        color: var(--green);
+        box-shadow: none;
+      }
+      .chip .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      /* ---------- Grid ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 16px 18px;
+        min-width: 0;
+      }
+      .span-3 {
+        grid-column: span 3;
+      }
+      .span-4 {
+        grid-column: span 4;
+      }
+      .span-5 {
+        grid-column: span 5;
+      }
+      .span-7 {
+        grid-column: span 7;
+      }
+      .span-8 {
+        grid-column: span 8;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .card-title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .card-note {
+        font-size: 11px;
+        color: var(--ink-dim);
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 11px;
+        color: var(--ink-mid);
+      }
+      .legend i {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 5px;
+        vertical-align: 0;
+      }
+
+      /* ---------- Gauge cards ---------- */
+      .gauge-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .gauge-text .label {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .gauge-text .bands {
+        display: flex;
+        gap: 8px;
+        font-size: 10.5px;
+        color: var(--ink-mid);
+        margin-bottom: 14px;
+      }
+      .gauge-text .bands i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-right: 4px;
+      }
+      .big {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .big small {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-mid);
+        margin-left: 3px;
+        letter-spacing: 0;
+      }
+      .sub {
+        font-size: 11px;
+        color: var(--ink-dim);
+        margin-top: 6px;
+      }
+      .gauge {
+        width: 130px;
+        height: 84px;
+        flex-shrink: 0;
+      }
+
+      /* ---------- Battery card ---------- */
+      .battery-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .battery {
+        width: 46px;
+        height: 82px;
+        border: 3px solid var(--ink);
+        border-radius: 8px;
+        position: relative;
+        padding: 4px;
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+      .battery::before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        width: 16px;
+        height: 6px;
+        margin-left: -8px;
+        background: var(--ink);
+        border-radius: 3px 3px 0 0;
+      }
+      .battery span {
+        flex: 1;
+        border-radius: 3px;
+        background: var(--track);
+      }
+      .battery span.on {
+        background: var(--green);
+      }
+      .battery-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+        flex: 1;
+      }
+      .stat .k {
+        font-size: 11px;
+        color: var(--ink-dim);
+        margin-bottom: 3px;
+      }
+      .stat .v {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .stat .v small {
+        font-size: 11px;
+        color: var(--ink-mid);
+        font-weight: 600;
+        margin-left: 2px;
+      }
+      .v.charge {
+        color: var(--green);
+      }
+      .v.discharge {
+        color: var(--red);
+      }
+
+      /* ---------- Summary strip inside charts ---------- */
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .summary .stat {
+        background: var(--card-2);
+        border-radius: 10px;
+        padding: 9px 12px;
+      }
+      svg.chart {
+        width: 100%;
+        display: block;
+      }
+      .axis {
+        font-size: 10px;
+        fill: var(--ink-dim);
+      }
+
+      /* ---------- Donut ---------- */
+      .donut-wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .donut {
+        width: 150px;
+        height: 150px;
+        flex-shrink: 0;
+      }
+      .rows {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        gap: 8px;
+      }
+      .row .name {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--ink-mid);
+      }
+      .row .name i {
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+      .row b {
+        font-weight: 700;
+      }
+
+      /* ---------- Grid exchange ---------- */
+      .bar-track {
+        height: 10px;
+        border-radius: 99px;
+        background: var(--track);
+        overflow: hidden;
+        display: flex;
+        margin: 4px 0 12px;
+      }
+      .bar-track span {
+        display: block;
+        height: 100%;
+      }
+      .meter {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .meter .box {
+        border-radius: 10px;
+        padding: 11px 12px;
+        background: var(--card-2);
+      }
+      .meter .box .title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .arrow {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--on-accent);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .tariff {
+        margin-top: 12px;
+        font-size: 11px;
+        color: var(--ink-dim);
+        line-height: 1.5;
+      }
+
+      /* ---------- Inverter table ---------- */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th {
+        text-align: left;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--ink-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0 8px 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 9px 8px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 99px;
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+      .pill.ok {
+        background: var(--green-dim);
+        color: var(--green);
+      }
+      .pill.warn {
+        background: var(--solar-dim);
+        color: var(--solar);
+      }
+      .pill.idle {
+        background: var(--track);
+        color: var(--ink-mid);
+      }
+      .mini {
+        display: inline-block;
+        width: 70px;
+        height: 6px;
+        border-radius: 99px;
+        background: var(--track);
+        overflow: hidden;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      .mini span {
+        display: block;
+        height: 100%;
+        background: var(--solar);
+      }
+
+      .footer {
+        margin-top: 12px;
+        font-size: 10.5px;
+        color: var(--ink-dim);
+        text-align: center;
+      }
+
+      @media (max-width: 1200px) {
+        .span-3 {
+          grid-column: span 6;
+        }
+        .span-4,
+        .span-5,
+        .span-7,
+        .span-8 {
+          grid-column: span 12;
+        }
+      }
+      @media (max-width: 640px) {
+        .span-3 {
+          grid-column: span 12;
+        }
+        .summary {
+          grid-template-columns: 1fr 1fr;
+        }
+        .table-wrap {
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="../assets/fit-screen.js"></script>
+    <main class="main">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            src="../assets/gti-logo.png"
+            alt="Globaltronic"
+          />
+          <div>
+            <div
+              class="brand-name"
+              data-i18n="brandName"
+            ></div>
+            <div
+              class="brand-sub"
+              data-i18n="brandSub"
+            ></div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div
+            class="chip"
+            id="plantChip"
+          ></div>
+          <div
+            class="chip"
+            id="clock"
+          ></div>
+          <div class="chip live"><span class="dot"></span><span data-i18n="status"></span></div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- Row 1: three gauges + battery -->
+        <section class="card span-3 gauge-card">
+          <div class="gauge-text">
+            <div
+              class="label"
+              data-i18n="gaugePr"
+            ></div>
+            <div
+              class="bands"
+              data-bands
+            ></div>
+            <div
+              class="big"
+              id="prValue"
+            ></div>
+            <div
+              class="sub"
+              data-i18n="gaugePrSub"
+            ></div>
+          </div>
+          <svg
+            class="gauge"
+            id="prGauge"
+            viewBox="0 0 130 84"
+          ></svg>
+        </section>
+        <section class="card span-3 gauge-card">
+          <div class="gauge-text">
+            <div
+              class="label"
+              data-i18n="gaugePower"
+            ></div>
+            <div
+              class="bands"
+              data-bands
+            ></div>
+            <div
+              class="big"
+              id="powerValue"
+            ></div>
+            <div
+              class="sub"
+              id="powerSub"
+            ></div>
+          </div>
+          <svg
+            class="gauge"
+            id="powerGauge"
+            viewBox="0 0 130 84"
+          ></svg>
+        </section>
+        <section class="card span-3 gauge-card">
+          <div class="gauge-text">
+            <div
+              class="label"
+              data-i18n="gaugeSelf"
+            ></div>
+            <div
+              class="bands"
+              data-bands
+            ></div>
+            <div
+              class="big"
+              id="selfValue"
+            ></div>
+            <div
+              class="sub"
+              data-i18n="gaugeSelfSub"
+            ></div>
+          </div>
+          <svg
+            class="gauge"
+            id="selfGauge"
+            viewBox="0 0 130 84"
+          ></svg>
+        </section>
+        <section class="card span-3 battery-card">
+          <div
+            class="battery"
+            id="battery"
+          ></div>
+          <div class="battery-stats">
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="batSoc"
+              ></div>
+              <div
+                class="v"
+                id="batSoc"
+              ></div>
+            </div>
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="batState"
+              ></div>
+              <div
+                class="v"
+                id="batState"
+              ></div>
+            </div>
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="batCharged"
+              ></div>
+              <div
+                class="v charge"
+                id="batCharged"
+              ></div>
+            </div>
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="batDischarged"
+              ></div>
+              <div
+                class="v discharge"
+                id="batDischarged"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: production vs consumption + load breakdown -->
+        <section class="card span-8">
+          <div class="card-head">
+            <div
+              class="card-title"
+              data-i18n="genTitle"
+            ></div>
+            <div class="legend">
+              <span><i style="background: var(--solar)"></i><span data-i18n="lgPv"></span></span>
+              <span><i style="background: var(--load)"></i><span data-i18n="lgLoad"></span></span>
+              <span><i style="background: var(--green)"></i><span data-i18n="lgSoc"></span></span>
+            </div>
+          </div>
+          <div class="summary">
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="sumProduced"
+              ></div>
+              <div
+                class="v"
+                id="sumProduced"
+              ></div>
+            </div>
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="sumConsumed"
+              ></div>
+              <div
+                class="v"
+                id="sumConsumed"
+              ></div>
+            </div>
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="sumSavings"
+              ></div>
+              <div
+                class="v"
+                id="sumSavings"
+              ></div>
+            </div>
+            <div class="stat">
+              <div
+                class="k"
+                data-i18n="sumCo2"
+              ></div>
+              <div
+                class="v"
+                id="sumCo2"
+              ></div>
+            </div>
+          </div>
+          <svg
+            class="chart"
+            id="dayChart"
+            viewBox="0 0 900 230"
+            preserveAspectRatio="none"
+          ></svg>
+        </section>
+        <section class="card span-4">
+          <div class="card-head">
+            <div
+              class="card-title"
+              data-i18n="loadTitle"
+            ></div>
+            <div
+              class="card-note"
+              data-i18n="today"
+            ></div>
+          </div>
+          <div class="donut-wrap">
+            <svg
+              class="donut"
+              id="donut"
+              viewBox="0 0 150 150"
+            ></svg>
+            <div
+              class="rows"
+              id="loadRows"
+            ></div>
+          </div>
+          <div
+            class="tariff"
+            data-i18n="loadNote"
+          ></div>
+        </section>
+
+        <!-- Row 3: inverters + daily yield + grid exchange -->
+        <section class="card span-5">
+          <div class="card-head">
+            <div
+              class="card-title"
+              data-i18n="invTitle"
+            ></div>
+            <div
+              class="card-note"
+              id="invNote"
+            ></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thName"></th>
+                  <th data-i18n="thStatus"></th>
+                  <th data-i18n="thPower"></th>
+                  <th
+                    class="num"
+                    data-i18n="thToday"
+                  ></th>
+                  <th
+                    class="num"
+                    data-i18n="thTemp"
+                  ></th>
+                </tr>
+              </thead>
+              <tbody id="invRows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card span-4">
+          <div class="card-head">
+            <div
+              class="card-title"
+              data-i18n="yieldTitle"
+            ></div>
+            <div class="legend">
+              <span><i style="background: var(--solar)"></i><span data-i18n="lgYield"></span></span>
+              <span><i style="background: var(--teal)"></i><span data-i18n="lgSelf"></span></span>
+              <span
+                ><i style="background: var(--violet)"></i><span data-i18n="lgExport"></span
+              ></span>
+            </div>
+          </div>
+          <svg
+            class="chart"
+            id="yieldChart"
+            viewBox="0 0 520 230"
+            preserveAspectRatio="none"
+          ></svg>
+        </section>
+        <section class="card span-3">
+          <div class="card-head">
+            <div
+              class="card-title"
+              data-i18n="gridTitle"
+            ></div>
+            <div
+              class="card-note"
+              data-i18n="today"
+            ></div>
+          </div>
+          <div class="legend">
+            <span><i style="background: var(--teal)"></i><span id="shareSolar"></span></span>
+            <span><i style="background: var(--load)"></i><span id="shareGrid"></span></span>
+          </div>
+          <div class="bar-track">
+            <span
+              id="barSolar"
+              style="background: var(--teal)"
+            ></span>
+            <span
+              id="barGrid"
+              style="background: var(--load)"
+            ></span>
+          </div>
+          <div class="meter">
+            <div class="box">
+              <div class="title">
+                <span
+                  class="arrow"
+                  style="background: var(--load)"
+                  >↓</span
+                ><span data-i18n="gridImport"></span>
+              </div>
+              <div class="stat">
+                <div
+                  class="k"
+                  data-i18n="energy"
+                ></div>
+                <div
+                  class="v"
+                  id="importKwh"
+                ></div>
+              </div>
+              <div
+                class="stat"
+                style="margin-top: 6px"
+              >
+                <div
+                  class="k"
+                  data-i18n="cost"
+                ></div>
+                <div
+                  class="v"
+                  id="importCost"
+                ></div>
+              </div>
+            </div>
+            <div class="box">
+              <div class="title">
+                <span
+                  class="arrow"
+                  style="background: var(--violet)"
+                  >↑</span
+                ><span data-i18n="gridExport"></span>
+              </div>
+              <div class="stat">
+                <div
+                  class="k"
+                  data-i18n="energy"
+                ></div>
+                <div
+                  class="v"
+                  id="exportKwh"
+                ></div>
+              </div>
+              <div
+                class="stat"
+                style="margin-top: 6px"
+              >
+                <div
+                  class="k"
+                  data-i18n="credit"
+                ></div>
+                <div
+                  class="v"
+                  id="exportCredit"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="tariff"
+            id="tariffNote"
+          ></div>
+        </section>
+      </div>
+      <div
+        class="footer"
+        data-i18n="footer"
+      ></div>
+    </main>
+
+    <script src="../assets/mock-solar.js"></script>
+    <script>
+      // Single i18n source for this page: every visible string lives in MESSAGES, keyed per locale.
+      var MESSAGES = {
+        en: {
+          brandName: "Energy Analytics",
+          brandSub: "GLOBALTRONIC INTERTRADE · SOLAR SOLUTIONS",
+          status: "Live · sample data",
+          plant: "Sample factory · {kwp} kWp rooftop + {bat} kWh battery",
+          bandHigh: "High",
+          bandMid: "Moderate",
+          bandLow: "Low",
+          gaugePr: "Performance Ratio",
+          gaugePrSub: "Actual vs. expected output",
+          gaugePower: "Power Generation",
+          powerSub: "of {kw} kW inverter capacity",
+          gaugeSelf: "Solar Coverage",
+          gaugeSelfSub: "Share of today's load from solar",
+          batSoc: "Battery level",
+          batState: "Now",
+          batCharging: "Charging",
+          batDischarging: "Discharging",
+          batIdle: "Idle",
+          batCharged: "Charged today",
+          batDischarged: "Discharged today",
+          genTitle: "Production vs. Consumption · Today",
+          lgPv: "Solar (kW)",
+          lgLoad: "Load (kW)",
+          lgSoc: "Battery (%)",
+          sumProduced: "Solar produced",
+          sumConsumed: "Load consumed",
+          sumSavings: "Savings today",
+          sumCo2: "CO₂ avoided",
+          loadTitle: "Consumption by Area",
+          today: "Today",
+          loadNote: "Split from sub-meters on each main panel (sample ratios).",
+          areaHvac: "HVAC",
+          areaMachines: "Machinery",
+          areaCompressor: "Air compressor",
+          areaLighting: "Lighting",
+          areaOffice: "Office & IT",
+          invTitle: "Inverters",
+          invNote: "{online} of {total} producing",
+          thName: "Inverter",
+          thStatus: "Status",
+          thPower: "Power",
+          thToday: "Today",
+          thTemp: "Temp",
+          stOk: "Producing",
+          stWarn: "String low",
+          stIdle: "Standby",
+          yieldTitle: "Daily Yield · Last 7 Days",
+          lgYield: "Yield",
+          lgSelf: "Self-use",
+          lgExport: "Exported",
+          gridTitle: "Grid Exchange",
+          solarShare: "Solar & battery {pct}%",
+          gridShare: "Grid {pct}%",
+          gridImport: "Import",
+          gridExport: "Export",
+          energy: "Energy",
+          cost: "Cost",
+          credit: "Credit",
+          tariffNote:
+            "Sample rates: import {imp} per kWh, export credit {exp} per kWh. Replace with the customer's tariff.",
+          footer:
+            "Template by Globaltronic Intertrade · all figures are simulated sample data · add ?time=12:30 to the URL to start the demo at midday",
+          unitKw: "kW",
+          unitKwh: "kWh",
+          unitMwh: "MWh",
+          unitTon: "t",
+          dayToday: "Today",
+          dayNames: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        },
+      };
+      var LOCALE = "en";
+      var t = MESSAGES[LOCALE];
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        el.textContent = t[el.getAttribute("data-i18n")];
+      });
+      document.title = "GTI " + t.brandName;
+      document.querySelectorAll("[data-bands]").forEach(function (el) {
+        el.innerHTML =
+          '<span><i style="background:var(--green)"></i>' +
+          t.bandHigh +
+          '</span><span><i style="background:var(--solar)"></i>' +
+          t.bandMid +
+          '</span><span><i style="background:var(--red)"></i>' +
+          t.bandLow +
+          "</span>";
+      });
+      function fill(template, values) {
+        return template.replace(/\{(\w+)\}/g, function (_, k) {
+          return values[k];
+        });
+      }
+
+      // ---- Sample plant (edit here) ----
+      var PLANT = {
+        kwp: 500, // PV array
+        acKw: 450, // inverter capacity
+        seed: 3,
+        batteryKwh: 200,
+        batteryKw: 100, // max charge / discharge power
+        importRate: 4.5, // THB per kWh, sample flat rate
+        exportRate: 2.2, // THB per kWh, sample credit
+        co2PerKwh: 0.0004999, // tonnes CO₂ per kWh (Thai grid factor, sample)
+      };
+      var INVERTERS = [
+        { name: "INV-01 · 100 kW", share: 0.22, seed: 11 },
+        { name: "INV-02 · 100 kW", share: 0.22, seed: 12 },
+        { name: "INV-03 · 100 kW", share: 0.22, seed: 13 },
+        { name: "INV-04 · 100 kW", share: 0.22, seed: 14, weak: true },
+        { name: "INV-05 · 50 kW", share: 0.12, seed: 15 },
+      ];
+      var AREAS = [
+        { key: "areaMachines", share: 0.38, color: "var(--load)" },
+        { key: "areaHvac", share: 0.27, color: "var(--teal)" },
+        { key: "areaCompressor", share: 0.16, color: "var(--solar)" },
+        { key: "areaLighting", share: 0.1, color: "var(--violet)" },
+        { key: "areaOffice", share: 0.09, color: "var(--red)" },
+      ];
+      var REFRESH_MS = 3000;
+      var STEP = MockSolar.STEP_MIN;
+
+      // ---- Money: the only place that formats currency (2 decimals, half-up, symbol here) ----
+      var CURRENCY = { symbol: "฿", decimals: 2 };
+      function roundMoney(n) {
+        return (Math.sign(n) * Math.round((Math.abs(n) + Number.EPSILON) * 100)) / 100;
+      }
+      function fmtMoney(n) {
+        return (
+          CURRENCY.symbol +
+          roundMoney(n).toLocaleString("en-US", {
+            minimumFractionDigits: CURRENCY.decimals,
+            maximumFractionDigits: CURRENCY.decimals,
+          })
+        );
+      }
+      function fmt(n, digits) {
+        return Number(n).toLocaleString("en-US", {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits,
+        });
+      }
+      function withUnit(value, unit) {
+        return value + "<small>" + unit + "</small>";
+      }
+
+      // ---- Factory load model (kW): base load, working hours 08–17, lunch dip ----
+      function loadKw(day, min) {
+        var base = 85 + 10 * Math.sin(min / 90 + day);
+        var work = min > 480 && min < 1020 ? 1 : min > 420 && min < 1080 ? 0.45 : 0;
+        var lunch = min > 720 && min < 780 ? 0.75 : 1;
+        var wave = 1 + 0.06 * Math.sin(min / 17 + day * 2.3);
+        var weekend = new Date(MockSolar.dateOfDay(day)).getDay() % 6 === 0 ? 0.45 : 1;
+        return (base + 175 * work * lunch * wave) * weekend;
+      }
+      function pvKw(day, min) {
+        return Math.min(PLANT.acKw, MockSolar.pvKw(PLANT.kwp, day, min, PLANT.seed));
+      }
+
+      // Simulate one day in 5-minute steps up to `uptoMin`: battery charges from surplus solar and
+      // covers load after sunset until it reaches 15%. Returns totals and the series for the chart.
+      function simulateDay(day, uptoMin) {
+        var soc = 0.35 + 0.1 * MockSolar.rand(day); // level at midnight
+        var tot = { pv: 0, load: 0, imp: 0, exp: 0, chg: 0, dis: 0, self: 0 };
+        var series = [];
+        for (var m = 0; m < uptoMin; m += STEP) {
+          var h = STEP / 60;
+          var pv = pvKw(day, m + STEP / 2);
+          var load = loadKw(day, m + STEP / 2);
+          var surplus = pv - load;
+          var bat = 0; // + charging, - discharging
+          if (surplus > 0) {
+            bat = Math.min(surplus, PLANT.batteryKw, ((1 - soc) * PLANT.batteryKwh) / h);
+          } else if (pv < 1 || m >= 1020) {
+            bat = -Math.min(-surplus, PLANT.batteryKw, ((soc - 0.15) * PLANT.batteryKwh) / h);
+            bat = Math.min(0, bat);
+          }
+          soc += (bat * h) / PLANT.batteryKwh;
+          var grid = load - pv + bat; // + import, - export
+          tot.pv += pv * h;
+          tot.load += load * h;
+          tot.self += Math.min(pv, load) * h;
+          if (bat > 0) tot.chg += bat * h;
+          else tot.dis += -bat * h;
+          if (grid > 0) tot.imp += grid * h;
+          else tot.exp += -grid * h;
+          series.push({ min: m, pv: pv, load: load, soc: soc, bat: bat });
+        }
+        tot.soc = soc;
+        tot.series = series;
+        return tot;
+      }
+
+      // ---- SVG helpers ----
+      function polar(cx, cy, r, deg) {
+        var a = ((deg - 180) * Math.PI) / 180;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      }
+      function arc(cx, cy, r, from, to) {
+        var p1 = polar(cx, cy, r, from);
+        var p2 = polar(cx, cy, r, to);
+        return (
+          "M" +
+          p1[0] +
+          " " +
+          p1[1] +
+          " A" +
+          r +
+          " " +
+          r +
+          " 0 " +
+          (to - from > 180 ? 1 : 0) +
+          " 1 " +
+          p2[0] +
+          " " +
+          p2[1]
+        );
+      }
+      // Half-circle gauge: red / amber / green bands and a needle at `pct` (0..1).
+      function drawGauge(id, pct) {
+        var cx = 65,
+          cy = 70,
+          r = 52;
+        var s =
+          '<path d="' +
+          arc(cx, cy, r, 0, 60) +
+          '" stroke="var(--red)" stroke-width="10" fill="none"/>' +
+          '<path d="' +
+          arc(cx, cy, r, 62, 118) +
+          '" stroke="var(--solar)" stroke-width="10" fill="none"/>' +
+          '<path d="' +
+          arc(cx, cy, r, 120, 180) +
+          '" stroke="var(--green)" stroke-width="10" fill="none"/>';
+        for (var i = 0; i <= 10; i++) {
+          var a = polar(cx, cy, r - 10, i * 18);
+          var b = polar(cx, cy, r - 14, i * 18);
+          s +=
+            '<line x1="' +
+            a[0] +
+            '" y1="' +
+            a[1] +
+            '" x2="' +
+            b[0] +
+            '" y2="' +
+            b[1] +
+            '" stroke="var(--ink-dim)" stroke-width="1"/>';
+        }
+        var tip = polar(cx, cy, r - 18, Math.max(0, Math.min(1, pct)) * 180);
+        s +=
+          '<line x1="' +
+          cx +
+          '" y1="' +
+          cy +
+          '" x2="' +
+          tip[0] +
+          '" y2="' +
+          tip[1] +
+          '" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>' +
+          '<circle cx="' +
+          cx +
+          '" cy="' +
+          cy +
+          '" r="5" fill="var(--ink)"/>';
+        document.getElementById(id).innerHTML = s;
+      }
+
+      function niceMax(v) {
+        if (v <= 0) return 1;
+        var p = Math.pow(10, Math.floor(Math.log10(v)));
+        var n = v / p;
+        return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+      }
+
+      function drawDayChart(series, nowMin) {
+        var W = 900,
+          H = 230,
+          L = 44,
+          R = 40,
+          T = 10,
+          B = 24;
+        var pw = W - L - R,
+          ph = H - T - B;
+        var full = simulateDay(MockSolar.dayIndex(MockSolar.now()), 1440).series;
+        var maxKw = niceMax(
+          full.reduce(function (m, p) {
+            return Math.max(m, p.pv, p.load);
+          }, 0),
+        );
+        function x(min) {
+          return L + (min / 1440) * pw;
+        }
+        function y(kw) {
+          return T + ph - (kw / maxKw) * ph;
+        }
+        function ySoc(s) {
+          return T + ph - s * ph;
+        }
+        var s = "";
+        for (var i = 0; i <= 4; i++) {
+          var yy = T + (ph * i) / 4;
+          s +=
+            '<line x1="' +
+            L +
+            '" x2="' +
+            (W - R) +
+            '" y1="' +
+            yy +
+            '" y2="' +
+            yy +
+            '" stroke="var(--line)"/>';
+          s +=
+            '<text class="axis" x="' +
+            (L - 8) +
+            '" y="' +
+            (yy + 3) +
+            '" text-anchor="end">' +
+            fmt(maxKw * (1 - i / 4), 0) +
+            "</text>";
+          s +=
+            '<text class="axis" x="' +
+            (W - R + 8) +
+            '" y="' +
+            (yy + 3) +
+            '">' +
+            (100 - i * 25) +
+            "%</text>";
+        }
+        for (var hr = 0; hr <= 24; hr += 3) {
+          s +=
+            '<text class="axis" x="' +
+            x(hr * 60) +
+            '" y="' +
+            (H - 6) +
+            '" text-anchor="middle">' +
+            String(hr).padStart(2, "0") +
+            ":00</text>";
+        }
+        function path(key, fy) {
+          return series
+            .map(function (p, i) {
+              return (i ? "L" : "M") + x(p.min).toFixed(1) + " " + fy(p[key]).toFixed(1);
+            })
+            .join(" ");
+        }
+        if (series.length) {
+          var last = series[series.length - 1];
+          s +=
+            '<path d="' +
+            path("pv", y) +
+            " L" +
+            x(last.min) +
+            " " +
+            y(0) +
+            " L" +
+            x(0) +
+            " " +
+            y(0) +
+            ' Z" fill="var(--solar-dim)"/>';
+          s +=
+            '<path d="' + path("pv", y) + '" fill="none" stroke="var(--solar)" stroke-width="2"/>';
+          s +=
+            '<path d="' +
+            path("load", y) +
+            '" fill="none" stroke="var(--load)" stroke-width="1.8"/>';
+          s +=
+            '<path d="' +
+            path("soc", ySoc) +
+            '" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="5 3"/>';
+        }
+        var nx = x(nowMin);
+        s +=
+          '<line x1="' +
+          nx +
+          '" x2="' +
+          nx +
+          '" y1="' +
+          T +
+          '" y2="' +
+          (T + ph) +
+          '" stroke="var(--ink-mid)" stroke-dasharray="3 3"/>';
+        document.getElementById("dayChart").innerHTML = s;
+      }
+
+      function drawYieldChart(days) {
+        var W = 520,
+          H = 230,
+          L = 40,
+          R = 8,
+          T = 10,
+          B = 24;
+        var pw = W - L - R,
+          ph = H - T - B;
+        var maxV = niceMax(
+          days.reduce(function (m, d) {
+            return Math.max(m, d.pv);
+          }, 0),
+        );
+        var s = "";
+        for (var i = 0; i <= 4; i++) {
+          var yy = T + (ph * i) / 4;
+          s +=
+            '<line x1="' +
+            L +
+            '" x2="' +
+            (W - R) +
+            '" y1="' +
+            yy +
+            '" y2="' +
+            yy +
+            '" stroke="var(--line)"/>';
+          s +=
+            '<text class="axis" x="' +
+            (L - 6) +
+            '" y="' +
+            (yy + 3) +
+            '" text-anchor="end">' +
+            fmt(maxV * (1 - i / 4), 0) +
+            "</text>";
+        }
+        var slot = pw / days.length;
+        var bw = Math.min(16, slot / 4.5);
+        days.forEach(function (d, i) {
+          var cx = L + slot * (i + 0.5);
+          [
+            ["pv", "var(--solar)"],
+            ["self", "var(--teal)"],
+            ["exp", "var(--violet)"],
+          ].forEach(function (k, j) {
+            var h = (d[k[0]] / maxV) * ph;
+            var bx = cx + (j - 1.5) * (bw + 2);
+            s +=
+              '<rect x="' +
+              bx +
+              '" y="' +
+              (T + ph - h) +
+              '" width="' +
+              bw +
+              '" height="' +
+              h +
+              '" rx="3" fill="' +
+              k[1] +
+              '"' +
+              (d.partial ? ' opacity="0.55"' : "") +
+              "/>";
+          });
+          s +=
+            '<text class="axis" x="' +
+            cx +
+            '" y="' +
+            (H - 6) +
+            '" text-anchor="middle">' +
+            d.label +
+            "</text>";
+        });
+        document.getElementById("yieldChart").innerHTML = s;
+      }
+
+      function drawDonut(total) {
+        var cx = 75,
+          cy = 75,
+          r = 56,
+          c = 2 * Math.PI * r,
+          off = 0;
+        var s =
+          '<circle cx="' +
+          cx +
+          '" cy="' +
+          cy +
+          '" r="' +
+          r +
+          '" fill="none" stroke="var(--track)" stroke-width="20"/>';
+        var rows = "";
+        AREAS.forEach(function (a) {
+          var len = a.share * c;
+          s +=
+            '<circle cx="' +
+            cx +
+            '" cy="' +
+            cy +
+            '" r="' +
+            r +
+            '" fill="none" stroke="' +
+            a.color +
+            '" stroke-width="20" stroke-dasharray="' +
+            (len - 2) +
+            " " +
+            (c - len + 2) +
+            '" stroke-dashoffset="' +
+            -off +
+            '" transform="rotate(-90 75 75)"/>';
+          off += len;
+          rows +=
+            '<div class="row"><span class="name"><i style="background:' +
+            a.color +
+            '"></i>' +
+            t[a.key] +
+            "</span><b>" +
+            fmt(total * a.share, 0) +
+            " " +
+            t.unitKwh +
+            "</b></div>";
+        });
+        s +=
+          '<text x="75" y="72" text-anchor="middle" style="font-size:18px;font-weight:800;fill:var(--ink)">' +
+          fmt(total / 1000, 2) +
+          "</text>";
+        s += '<text x="75" y="90" text-anchor="middle" class="axis">' + t.unitMwh + "</text>";
+        document.getElementById("donut").innerHTML = s;
+        document.getElementById("loadRows").innerHTML = rows;
+      }
+
+      function refresh() {
+        var now = MockSolar.now();
+        var day = MockSolar.dayIndex(now);
+        var nowMin = MockSolar.minuteOfDay(now);
+        var today = simulateDay(day, nowMin);
+        var last = today.series[today.series.length - 1] || {
+          pv: 0,
+          load: 0,
+          bat: 0,
+          soc: today.soc,
+        };
+        var pvNow = pvKw(day, nowMin) * MockSolar.jitter(0.015);
+
+        document.getElementById("clock").textContent = now.toLocaleString("en-GB", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+
+        // Gauges
+        var pr = pvNow > 1 ? 0.8 * (0.97 + 0.05 * MockSolar.rand(Math.floor(nowMin / 5) + day)) : 0;
+        document.getElementById("prValue").innerHTML =
+          pvNow > 1 ? withUnit(fmt(pr * 100, 1), "%") : "—";
+        drawGauge("prGauge", pr);
+        document.getElementById("powerValue").innerHTML = withUnit(fmt(pvNow, 1), t.unitKw);
+        document.getElementById("powerSub").textContent = fill(t.powerSub, { kw: PLANT.acKw });
+        drawGauge("powerGauge", pvNow / PLANT.acKw);
+        var coverage = today.load > 0 ? 1 - today.imp / today.load : 0;
+        document.getElementById("selfValue").innerHTML = withUnit(fmt(coverage * 100, 1), "%");
+        drawGauge("selfGauge", coverage);
+
+        // Battery
+        var cells = Math.round(today.soc * 5);
+        var bh = "";
+        for (var i = 0; i < 5; i++) bh += '<span class="' + (i < cells ? "on" : "") + '"></span>';
+        document.getElementById("battery").innerHTML = bh;
+        document.getElementById("batSoc").innerHTML = withUnit(fmt(today.soc * 100, 0), "%");
+        document.getElementById("batState").textContent =
+          last.bat > 0.5 ? t.batCharging : last.bat < -0.5 ? t.batDischarging : t.batIdle;
+        document.getElementById("batCharged").innerHTML = withUnit(fmt(today.chg, 1), t.unitKwh);
+        document.getElementById("batDischarged").innerHTML = withUnit(fmt(today.dis, 1), t.unitKwh);
+
+        // Today summary + chart
+        var savings = (today.load - today.imp) * PLANT.importRate + today.exp * PLANT.exportRate;
+        document.getElementById("sumProduced").innerHTML = withUnit(fmt(today.pv, 0), t.unitKwh);
+        document.getElementById("sumConsumed").innerHTML = withUnit(fmt(today.load, 0), t.unitKwh);
+        document.getElementById("sumSavings").textContent = fmtMoney(savings);
+        document.getElementById("sumCo2").innerHTML = withUnit(
+          fmt(today.pv * PLANT.co2PerKwh, 2),
+          t.unitTon,
+        );
+        drawDayChart(today.series, nowMin);
+        drawDonut(today.load);
+
+        // Grid exchange
+        var solarPct = Math.round(coverage * 100);
+        document.getElementById("shareSolar").textContent = fill(t.solarShare, { pct: solarPct });
+        document.getElementById("shareGrid").textContent = fill(t.gridShare, {
+          pct: 100 - solarPct,
+        });
+        document.getElementById("barSolar").style.width = solarPct + "%";
+        document.getElementById("barGrid").style.width = 100 - solarPct + "%";
+        document.getElementById("importKwh").innerHTML = withUnit(fmt(today.imp, 0), t.unitKwh);
+        document.getElementById("importCost").textContent = fmtMoney(today.imp * PLANT.importRate);
+        document.getElementById("exportKwh").innerHTML = withUnit(fmt(today.exp, 0), t.unitKwh);
+        document.getElementById("exportCredit").textContent = fmtMoney(
+          today.exp * PLANT.exportRate,
+        );
+        document.getElementById("tariffNote").textContent = fill(t.tariffNote, {
+          imp: fmtMoney(PLANT.importRate),
+          exp: fmtMoney(PLANT.exportRate),
+        });
+
+        // Inverters
+        var rows = "",
+          online = 0;
+        INVERTERS.forEach(function (inv) {
+          var factor = inv.weak ? 0.82 : 1;
+          var kw =
+            pvNow *
+            inv.share *
+            factor *
+            (0.98 + 0.04 * MockSolar.rand(inv.seed + Math.floor(nowMin)));
+          var kwh = today.pv * inv.share * factor;
+          var rated = inv.share * PLANT.acKw;
+          var temp = 29 + 26 * (kw / rated) + 2 * MockSolar.rand(inv.seed);
+          var st = kw < 0.5 ? "idle" : inv.weak ? "warn" : "ok";
+          if (st !== "idle") online++;
+          rows +=
+            "<tr><td>" +
+            inv.name +
+            '</td><td><span class="pill ' +
+            st +
+            '">' +
+            (st === "ok" ? t.stOk : st === "warn" ? t.stWarn : t.stIdle) +
+            '</span></td><td><span class="mini"><span style="width:' +
+            Math.min(100, (kw / rated) * 100) +
+            '%"></span></span>' +
+            fmt(kw, 1) +
+            " " +
+            t.unitKw +
+            '</td><td class="num">' +
+            fmt(kwh, 0) +
+            " " +
+            t.unitKwh +
+            '</td><td class="num">' +
+            fmt(temp, 0) +
+            " °C</td></tr>";
+        });
+        document.getElementById("invRows").innerHTML = rows;
+        document.getElementById("invNote").textContent = fill(t.invNote, {
+          online: online,
+          total: INVERTERS.length,
+        });
+
+        // Last 7 days (today is partial)
+        var days = [];
+        for (var d = day - 6; d <= day; d++) {
+          var sim = d === day ? today : simulateDay(d, 1440);
+          days.push({
+            label: d === day ? t.dayToday : t.dayNames[MockSolar.dateOfDay(d).getDay()],
+            pv: sim.pv,
+            self: sim.self,
+            exp: sim.exp,
+            partial: d === day,
+          });
+        }
+        drawYieldChart(days);
+      }
+
+      document.getElementById("plantChip").textContent = fill(t.plant, {
+        kwp: PLANT.kwp,
+        bat: PLANT.batteryKwh,
+      });
+      refresh();
+      setInterval(refresh, REFRESH_MS);
+    </script>
+  </body>
+</html>
