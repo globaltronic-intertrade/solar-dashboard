@@ -511,6 +511,23 @@
         }
       }
     </style>
+    <link
+      rel="stylesheet"
+      href="../assets/dashboard-styles.css"
+    />
+    <script>
+      // ?style=<name> picks one of the looks in assets/dashboard-styles.css (gallery: ../styles/).
+      (function () {
+        var style = new URLSearchParams(location.search).get("style");
+        if (!style) return;
+        document.documentElement.dataset.style = style;
+        var fonts = document.createElement("link");
+        fonts.rel = "stylesheet";
+        fonts.href =
+          "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Inter:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600&family=Noto+Serif+Thai:wght@500;700&family=Nunito:wght@400;700;800&family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&family=Source+Serif+4:wght@500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap";
+        document.head.appendChild(fonts);
+      })();
+    </script>
   </head>
   <body>
     <script src="../assets/fit-screen.js"></script>
@@ -547,7 +564,10 @@
 
       <div class="grid">
         <!-- Row 1: three gauges + battery -->
-        <section class="card span-3 gauge-card">
+        <section
+          class="card span-3 gauge-card"
+          data-card="pr"
+        >
           <div class="gauge-text">
             <div
               class="label"
@@ -572,7 +592,10 @@
             viewBox="0 0 130 84"
           ></svg>
         </section>
-        <section class="card span-3 gauge-card">
+        <section
+          class="card span-3 gauge-card"
+          data-card="power"
+        >
           <div class="gauge-text">
             <div
               class="label"
@@ -597,7 +620,10 @@
             viewBox="0 0 130 84"
           ></svg>
         </section>
-        <section class="card span-3 gauge-card">
+        <section
+          class="card span-3 gauge-card"
+          data-card="cover"
+        >
           <div class="gauge-text">
             <div
               class="label"
@@ -622,7 +648,10 @@
             viewBox="0 0 130 84"
           ></svg>
         </section>
-        <section class="card span-3 battery-card">
+        <section
+          class="card span-3 battery-card"
+          data-card="bat"
+        >
           <div
             class="battery"
             id="battery"
@@ -672,7 +701,10 @@
         </section>
 
         <!-- Row 2: production vs consumption + load breakdown -->
-        <section class="card span-8">
+        <section
+          class="card span-8"
+          data-card="day"
+        >
           <div class="card-head">
             <div
               class="card-title"
@@ -733,7 +765,10 @@
             preserveAspectRatio="none"
           ></svg>
         </section>
-        <section class="card span-4">
+        <section
+          class="card span-4"
+          data-card="area"
+        >
           <div class="card-head">
             <div
               class="card-title"
@@ -762,7 +797,10 @@
         </section>
 
         <!-- Row 3: inverters + daily yield + grid exchange -->
-        <section class="card span-5">
+        <section
+          class="card span-5"
+          data-card="inv"
+        >
           <div class="card-head">
             <div
               class="card-title"
@@ -794,7 +832,10 @@
             </table>
           </div>
         </section>
-        <section class="card span-4">
+        <section
+          class="card span-4"
+          data-card="yield"
+        >
           <div class="card-head">
             <div
               class="card-title"
@@ -815,7 +856,10 @@
             preserveAspectRatio="none"
           ></svg>
         </section>
-        <section class="card span-3">
+        <section
+          class="card span-3"
+          data-card="gridx"
+        >
           <div class="card-head">
             <div
               class="card-title"
@@ -1195,8 +1239,11 @@
       }
 
       function drawDayChart(series, nowMin) {
-        var W = 900,
-          H = 230,
+        // Styled looks fix the chart height in CSS, so draw at its real size (no scaled text).
+        var svg = document.getElementById("dayChart");
+        var styled = document.documentElement.dataset.style;
+        var W = (styled && svg.clientWidth) || 900,
+          H = (styled && svg.clientHeight) || 230,
           L = 44,
           R = 40,
           T = 10,
@@ -1301,12 +1348,15 @@
           '" y2="' +
           (T + ph) +
           '" stroke="var(--ink-mid)" stroke-dasharray="3 3"/>';
+        if (styled) svg.setAttribute("viewBox", "0 0 " + W + " " + H);
         document.getElementById("dayChart").innerHTML = s;
       }
 
       function drawYieldChart(days) {
-        var W = 520,
-          H = 230,
+        var svg = document.getElementById("yieldChart");
+        var styled = document.documentElement.dataset.style;
+        var W = (styled && svg.clientWidth) || 520,
+          H = (styled && svg.clientHeight) || 230,
           L = 40,
           R = 8,
           T = 10,
@@ -1375,6 +1425,7 @@
             d.label +
             "</text>";
         });
+        if (styled) svg.setAttribute("viewBox", "0 0 " + W + " " + H);
         document.getElementById("yieldChart").innerHTML = s;
       }
 
@@ -1570,6 +1621,9 @@
         bat: PLANT.batteryKwh,
       });
       refresh();
+      window.addEventListener("resize", function () {
+        if (document.documentElement.dataset.style) refresh();
+      });
       setInterval(refresh, REFRESH_MS);
     </script>
   </body>
