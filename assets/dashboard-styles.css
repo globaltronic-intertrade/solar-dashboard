@@ -248,6 +248,11 @@
   }
 }
 
+/* Breathing room around card titles. */
+:root[data-style] .card {
+  padding: 22px 24px;
+}
+
 /* ---------- 1. minimal: no boxes, hairlines, huge numbers ---------- */
 :root[data-style="minimal"] {
   --page-bg: #ffffff;
@@ -258,7 +263,7 @@
   border-top: 1px solid var(--ink);
   border-radius: 0;
   box-shadow: none;
-  padding: 14px 2px 6px;
+  padding: 20px 10px 14px;
 }
 :root[data-style="minimal"] .chip {
   background: transparent;
@@ -291,13 +296,13 @@
 
 /* ---------- 2. corporate: navy sidebar + report panels ---------- */
 :root[data-style="corporate"] .card {
-  padding-top: 0;
+  padding: 0 22px 18px;
   overflow: hidden;
   border-radius: 4px;
 }
 :root[data-style="corporate"] .card-head {
-  margin: 0 -18px 12px;
-  padding: 9px 18px;
+  margin: 0 -22px 14px;
+  padding: 15px 22px;
   background: #102a43;
   color: #ffffff;
 }
@@ -308,7 +313,7 @@
 :root[data-style="corporate"] .gauge-card,
 :root[data-style="corporate"] .battery-card {
   border-top: 4px solid #102a43;
-  padding-top: 14px;
+  padding-top: 18px;
 }
 
 /* Series dots would sink into the navy title bar without a ring. */
@@ -322,7 +327,7 @@
 }
 :root[data-style="glass"] .card {
   border-radius: 32px;
-  padding: 20px 24px;
+  padding: 24px 28px;
 }
 :root[data-style="glass"] .gauge path {
   stroke-width: 5;
@@ -439,7 +444,7 @@
   border-radius: 0;
   outline: 1px solid rgba(229, 193, 88, 0.45);
   outline-offset: -7px;
-  padding: 22px 26px;
+  padding: 26px 30px;
 }
 :root[data-style="luxury"] .card-title,
 :root[data-style="luxury"] .gauge-text .label {
@@ -469,9 +474,6 @@
   --load: #2b44ff;
   --violet: #2b44ff;
   --on-accent: #ffffff;
-}
-:root[data-style="brutal"] .card {
-  padding-top: 16px;
 }
 :root[data-style="brutal"] .grid > [data-card="pr"] {
   background: #ffd60a;
@@ -545,6 +547,13 @@
   }
   :root[data-style] #yieldChart {
     height: 180px;
+  }
+  /* A long title keeps one line; the legend drops below it. */
+  :root[data-style] .card-head {
+    flex-wrap: wrap;
+  }
+  :root[data-style] .card-title {
+    white-space: nowrap;
   }
   :root[data-style] .grid > [data-card="pr"] {
     grid-area: pr;
