@@ -24,6 +24,7 @@
 | --------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | —                     | [`/`](index.html)                                            | หน้า landing รวมลิงก์ทุก demo แบ่งตามหมวด                                                                                                                    |
 | ประเมินความคุ้มค่า    | [`calculator/`](calculator/index.html)                       | **SolarSave** — คำนวณค่าไฟที่ประหยัดได้ ระยะคืนทุน และกำไรสุทธิ 25 ปี                                                                                        |
+| เลือกสไตล์แดชบอร์ด    | [`styles/`](styles/index.html)                               | Gallery 8 สไตล์ (Minimal · Corporate · Glassmorphism · Dark Neon · Editorial · Luxury · Neo-Brutalism · Pastel) เปิด demo เต็มจอได้                          |
 | ติดตามระบบหลังติดตั้ง | [`factory-monitoring/`](factory-monitoring/index.html)       | Factory Monitoring — การผลิตไฟของโรงงาน พร้อมผลด้านสิ่งแวดล้อม (ข้อมูลขยับทุก 5 วินาที)                                                                      |
 | ติดตามระบบหลังติดตั้ง | [`plant-overview/`](plant-overview/index.html)               | Plant Overview — ภาพรวมโรงไฟฟ้า การจัดการพลังงาน และรายได้                                                                                                   |
 | ติดตามระบบหลังติดตั้ง | [`solar-overview/`](solar-overview/index.html)               | Solar Overview — การผลิตพลังงาน แบตเตอรี่ และ power flow                                                                                                     |
@@ -52,6 +53,14 @@
 
 สมมติฐานที่ใช้ (แสดงไว้ในหน้าด้วย): แดด 4 ชม./วัน ทั้งปี · ประสิทธิภาพระบบ 80% · แผงเสื่อม 0.5%/ปี ·
 ค่าไฟขึ้นเฉลี่ย 3%/ปี · On-grid ไม่มีแบตเตอรี่ · อายุแผง 25 ปี · ไม่รวมค่าบำรุงรักษา (~2,000 บาท/ปี)
+
+### สไตล์แดชบอร์ด (`styles/`)
+
+ทุกสไตล์คือหน้า Energy Analytics หน้าเดียว ข้อมูลชุดเดียวกัน เปิดด้วย `energy-analytics/?style=<ชื่อ>`
+(`minimal` · `corporate` · `glass` · `neon` · `editorial` · `luxury` · `brutal` · `pastel`) ค่าสี ฟอนต์ มุมโค้ง
+เงา และการจัดวางการ์ดบนจอกว้างอยู่ที่ `assets/dashboard-styles.css` จอแคบใช้การเรียงการ์ดตามปกติของหน้า
+
+เพิ่มสไตล์ใหม่: เพิ่มบล็อก token และ `grid-template-areas` ในไฟล์ CSS แล้วเพิ่มรายการใน `MESSAGES` ของ `styles/index.html`
 
 ### ข้อมูลจำลองแบบ real-time (Multi-Site / Power Flow / Energy Analytics)
 
@@ -118,6 +127,7 @@ bun run verify   # ตรวจ format + ลิงก์/รูป/ไฟล์�
 index.html                 หน้า landing + dictionary ข้อความ MESSAGES
 assets/gti-logo.png        โลโก้ GTI (ใช้เป็น favicon ทุกหน้า)
 assets/fit-screen.js       ย่อ/ขยายแดชบอร์ดให้เต็มจอไม่ต้อง scroll
+assets/dashboard-styles.css token และเลย์เอาต์ของแต่ละสไตล์แดชบอร์ด
 assets/mock-solar.js       ตัวจำลองข้อมูลโซลาร์ตามเวลาจริง (ใช้โดย Multi-Site, Power Flow และ Energy Analytics)
 docs/                      ภาพหน้าจอใน README
 calculator/                SolarSave — เครื่องคำนวณความคุ้มค่า
@@ -127,6 +137,7 @@ solar-overview/            template Solar Overview
 multi-site-monitoring/     template Multi-Site Monitoring
 power-flow-monitoring/     template Power Flow Monitoring
 energy-analytics/          template Energy Analytics
+styles/                    gallery สไตล์แดชบอร์ด
 scripts/check-links.mjs    ตรวจว่า src/href/url() ภายในทุกไฟล์มีอยู่จริง
 .github/workflows/         CI: bun run verify
 package.json               scripts format / verify / serve

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <link
+      rel="icon"
+      href="../assets/gti-logo.png"
+    />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+    />
+    <title data-i18n="pageTitle">GTI — Dashboard Styles</title>
+    <style>
+      :root {
+        --brand-grey: #58595b;
+        --brand-red: #e0262f;
+        --bg: #f4f5f7;
+        --panel: #ffffff;
+        --text: #232427;
+        --muted: #6b7280;
+        --border: #e3e5e8;
+        --shadow: 0 1px 3px rgba(17, 24, 39, 0.08);
+        --radius: 14px;
+        --font: "Inter", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.5;
+      }
+      header {
+        background: var(--panel);
+        border-bottom: 3px solid var(--brand-red);
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+      .brand img {
+        width: auto;
+        height: 48px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.35rem;
+        color: var(--brand-grey);
+      }
+      .brand p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .brand a {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+        gap: 18px;
+        margin-top: 24px;
+      }
+      article {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .preview {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+      }
+      .preview iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1600px;
+        height: 900px;
+        border: 0;
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+      .info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px 16px 16px;
+      }
+      h1,
+      h2 {
+        text-wrap: balance;
+      }
+      a {
+        touch-action: manipulation;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--brand-grey);
+        outline-offset: 2px;
+      }
+      .brand a:hover {
+        color: var(--text);
+      }
+      .open {
+        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .open:active {
+        transform: scale(0.97);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .open {
+          transition: none;
+        }
+      }
+      .open:hover {
+        filter: brightness(0.88);
+      }
+      h2 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      .info p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .fit {
+        align-self: flex-start;
+        padding: 2px 10px;
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        font-size: 0.8rem;
+      }
+      .open {
+        align-self: flex-start;
+        margin-top: auto;
+        padding: 7px 14px;
+        border-radius: 8px;
+        background: var(--brand-red);
+        color: var(--panel);
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.8rem;
+        padding-top: 24px;
+        padding-bottom: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand">
+        <img
+          src="../assets/gti-logo.png"
+          alt="GTI"
+          width="705"
+          height="445"
+        />
+        <div>
+          <h1 data-i18n="heading"></h1>
+          <p data-i18n="subheading"></p>
+        </div>
+        <a
+          href="../"
+          data-i18n="back"
+        ></a>
+      </div>
+    </header>
+
+    <main
+      class="wrap"
+      id="styles"
+    ></main>
+
+    <footer class="wrap">
+      <span data-i18n="footer"></span>
+    </footer>
+
+    <script>
+      // Single i18n source for this page. `id` matches a block in ../assets/dashboard-styles.css.
+      var MESSAGES = {
+        th: {
+          pageTitle: "GTI — เลือกสไตล์แดชบอร์ด",
+          heading: "เลือกสไตล์แดชบอร์ด",
+          subheading: "แดชบอร์ดโซลาร์เดียวกัน ข้อมูลตัวอย่างชุดเดียวกัน ใน 8 สไตล์",
+          back: "← หน้ารวม",
+          open: "เปิด demo เต็มจอ",
+          fitLabel: "เหมาะกับ",
+          footer: "Globaltronic Intertrade Co., Ltd. · ทุกหน้าใช้ข้อมูลตัวอย่าง",
+          styles: [
+            {
+              id: "minimal",
+              name: "Minimal",
+              desc: "สะอาด โปร่ง เว้นที่ว่าง ให้ตัวเลขและกราฟพูดเอง",
+              fit: "บ้านพักอาศัย สถาปนิก",
+            },
+            {
+              id: "corporate",
+              name: "Corporate",
+              desc: "สุขุม เป็นทางการ โทนน้ำเงินเทาแบบรายงานผู้บริหาร",
+              fit: "โรงงาน อาคารสำนักงาน",
+            },
+            {
+              id: "glass",
+              name: "Glassmorphism",
+              desc: "การ์ดกระจกฝ้าลอยบนพื้นไล่เฉดสีน้ำเงินเข้ม",
+              fit: "โชว์รูม บ้านรุ่นใหม่",
+            },
+            {
+              id: "neon",
+              name: "Dark Neon",
+              desc: "พื้นมืดตัดกับเส้นกราฟเรืองแสง แบบห้องควบคุมพลังงาน",
+              fit: "จอติดผนัง บ้านสมาร์ทโฮม",
+            },
+            {
+              id: "editorial",
+              name: "Editorial",
+              desc: "อารมณ์นิตยสาร หัวข้อตัวอักษรมีเชิงบนพื้นครีม",
+              fit: "รีสอร์ต บูทีคโฮเทล",
+            },
+            {
+              id: "luxury",
+              name: "Luxury",
+              desc: "พื้นเข้มอบอุ่น เส้นขอบสีทอง ดูมีระดับ",
+              fit: "พูลวิลล่า บ้านหรู",
+            },
+            {
+              id: "brutal",
+              name: "Neo-Brutalism",
+              desc: "ขอบหนา เงาทึบ มุมเหลี่ยม ชัดและกล้า",
+              fit: "คาเฟ่ แบรนด์คนรุ่นใหม่",
+            },
+            {
+              id: "pastel",
+              name: "Pastel",
+              desc: "สีอ่อน มุมมนมาก ดูเป็นมิตร",
+              fit: "โรงเรียน ครัวเรือน",
+            },
+          ],
+        },
+      };
+
+      var t = MESSAGES.th;
+
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (typeof t[key] === "string") el.textContent = t[key];
+      });
+
+      function add(parent, tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text) el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      }
+
+      // Each preview is the real demo at 1600×900, scaled down to the card's width.
+      var scaler = new ResizeObserver(function (entries) {
+        entries.forEach(function (e) {
+          e.target.firstChild.style.transform = "scale(" + e.contentRect.width / 1600 + ")";
+        });
+      });
+
+      t.styles.forEach(function (s) {
+        var url = "../energy-analytics/?style=" + s.id + "&time=12:30";
+        var article = add(document.getElementById("styles"), "article");
+        var preview = add(article, "div", "preview");
+        preview.setAttribute("aria-hidden", "true");
+        var frame = add(preview, "iframe");
+        frame.loading = "lazy";
+        frame.tabIndex = -1;
+        frame.title = s.name;
+        frame.src = url;
+        scaler.observe(preview);
+        var info = add(article, "div", "info");
+        add(info, "h2", "", s.name).translate = false;
+        add(info, "p", "", s.desc);
+        add(info, "span", "fit", t.fitLabel + ": " + s.fit);
+        var open = add(info, "a", "open", t.open);
+        open.href = url;
+        open.setAttribute("aria-label", t.open + " " + s.name);
+      });
+    </script>
+  </body>
+</html>
