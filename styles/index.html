@@ -74,7 +74,7 @@
         font-size: 0.9rem;
         white-space: nowrap;
       }
-      main {
+      main.wrap {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
         gap: 18px;
@@ -92,8 +92,10 @@
       .preview {
         position: relative;
         aspect-ratio: 16 / 9;
+        margin: 14px 14px 0;
         overflow: hidden;
-        border-bottom: 1px solid var(--border);
+        border: 1px solid var(--border);
+        border-radius: 8px;
       }
       .preview iframe {
         position: absolute;
@@ -166,7 +168,7 @@
         font-size: 0.9rem;
         text-decoration: none;
       }
-      footer {
+      footer.wrap {
         color: var(--muted);
         font-size: 0.8rem;
         padding-top: 24px;
